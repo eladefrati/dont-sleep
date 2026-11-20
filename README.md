@@ -1,3 +1,29 @@
+# Don't Sleep!
+
+A personal fork of [KeepingYouAwake](https://github.com/newmarcel/KeepingYouAwake), built locally and without auto-updates. Upstream changes are merged in by hand.
+
+## Building
+
+Signing uses a local, untracked `Local.xcconfig`:
+
+```
+DEVELOPMENT_TEAM = <your team id>
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = Apple Development
+PROVISIONING_PROFILE_SPECIFIER =
+```
+
+```
+xcodebuild build -workspace KeepingYouAwake.xcworkspace -scheme KeepingYouAwake \
+  -configuration Release -derivedDataPath build -xcconfig Local.xcconfig
+```
+
+The app is `build/Build/Products/Release/Don't Sleep!.app`.
+
+The upstream README follows.
+
+---
+
 # KeepingYouAwake
 
 KeepingYouAwake is a small menu bar utility for macOS *(Version 10.13 and newer)* that can prevent your Mac from entering sleep mode for a predefined duration or as long as it is activated.

@@ -8,5 +8,6 @@
 #import <Foundation/Foundation.h>
 
 #import <KYAActivationDurations/KYAActivationDuration.h>
+#import <KYAActivationDurations/KYAActivationDurationParser.h>
 #import <KYAActivationDurations/KYAActivationDurationsController.h>
 #import <KYAActivationDurations/NSUserDefaults+KYADefaultTimeInterval.h>

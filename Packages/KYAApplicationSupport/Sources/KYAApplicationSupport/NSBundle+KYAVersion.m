@@ -10,25 +10,12 @@
 #import <KYACommon/KYACommon.h>
 
 static NSString * const KYAShortVersionKey = @"CFBundleShortVersionString";
-static NSString * const KYABundleVersionKey = @"CFBundleVersion";
 
 @implementation NSBundle (KYAVersion)
 
 - (NSString *)kya_shortVersionString
 {
     return self.infoDictionary[KYAShortVersionKey];
-}
-
-- (NSString *)kya_buildVersionString
-{
-    return self.infoDictionary[KYABundleVersionKey];
-}
-
-- (NSString *)kya_fullVersionString
-{
-    return [NSString stringWithFormat:@"%@ (%@)",
-            self.kya_shortVersionString,
-            self.kya_buildVersionString];
 }
 
 @end

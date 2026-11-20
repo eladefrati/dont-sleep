@@ -17,15 +17,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// e.g. 1.2.3
 @property (copy, nonatomic, readonly) NSString *kya_shortVersionString;
 
-/// Returns the build number of this bundle, that is set
-/// as the `CFBundleVersion` Info.plist value.
-/// e.g. 1020301
-@property (copy, nonatomic, readonly) NSString *kya_buildVersionString;
-
-/// Returns the full version string by combining the short version and build version.
-/// e.g. 1.2.3 (1020301)
-@property (copy, nonatomic, readonly) NSString *kya_fullVersionString;
-
 @end
 
 NS_ASSUME_NONNULL_END

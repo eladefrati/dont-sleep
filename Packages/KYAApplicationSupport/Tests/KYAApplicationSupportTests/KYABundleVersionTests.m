@@ -29,14 +29,5 @@
     XCTAssertEqualObjects(self.bundle.kya_shortVersionString, @"1.2.3");
 }
 
-- (void)testBuildVersionString
-{
-    XCTAssertEqualObjects(self.bundle.kya_buildVersionString, @"1020301");
-}
-
-- (void)testFullVersionString
-{
-    XCTAssertEqualObjects(self.bundle.kya_fullVersionString, @"1.2.3 (1020301)");
-}
 
 @end

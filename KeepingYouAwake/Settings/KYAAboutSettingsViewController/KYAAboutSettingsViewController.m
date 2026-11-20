@@ -30,7 +30,13 @@
 {
     return [NSString localizedStringWithFormat:@"%@ %@",
             KYA_L10N_VERSION,
-            NSBundle.mainBundle.kya_fullVersionString];
+            NSBundle.mainBundle.kya_shortVersionString];
+}
+
+- (NSString *)upstreamText
+{
+    NSString *upstream = NSBundle.mainBundle.infoDictionary[@"KYAUpstreamVersion"];
+    return [NSString stringWithFormat:@"Based on KeepingYouAwake %@", upstream];
 }
 
 @end

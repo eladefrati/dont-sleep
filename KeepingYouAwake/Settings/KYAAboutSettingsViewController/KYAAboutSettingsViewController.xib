@@ -42,6 +42,17 @@
                                         <binding destination="-2" name="value" keyPath="versionText" id="0jx-Xe-BrZ"/>
                                     </connections>
                                 </textField>
+                                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Upv-1a-Txt">
+                                    <rect key="frame" x="-2" y="0.0" width="138" height="14"/>
+                                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Based on KeepingYouAwake" id="Upv-1b-Cel">
+                                        <font key="font" metaFont="message" size="11"/>
+                                        <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                    </textFieldCell>
+                                    <connections>
+                                        <binding destination="-2" name="value" keyPath="upstreamText" id="Upv-1c-Bnd"/>
+                                    </connections>
+                                </textField>
                                 <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rCi-3R-jVB">
                                     <rect key="frame" x="-2" y="18" width="138" height="19"/>
                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Don't Sleep!" id="lou-jK-5eC">
@@ -52,13 +63,17 @@
                                 </textField>
                             </subviews>
                             <constraints>
-                                <constraint firstAttribute="trailing" secondItem="kgy-Qg-Q1u" secondAttribute="trailing" id="C2A-TB-BMg"/>
+                                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="kgy-Qg-Q1u" secondAttribute="trailing" id="C2A-TB-BMg"/>
                                 <constraint firstItem="rCi-3R-jVB" firstAttribute="top" secondItem="SKf-og-KKV" secondAttribute="top" id="FwL-WJ-S9Y"/>
                                 <constraint firstItem="rCi-3R-jVB" firstAttribute="leading" secondItem="SKf-og-KKV" secondAttribute="leading" id="Nh4-nJ-tpd"/>
                                 <constraint firstItem="kgy-Qg-Q1u" firstAttribute="top" secondItem="rCi-3R-jVB" secondAttribute="bottom" constant="4" id="Y28-Tu-IXW"/>
                                 <constraint firstItem="kgy-Qg-Q1u" firstAttribute="leading" secondItem="SKf-og-KKV" secondAttribute="leading" id="cwC-JQ-8hw"/>
-                                <constraint firstAttribute="trailing" secondItem="rCi-3R-jVB" secondAttribute="trailing" id="sDg-25-UBg"/>
-                                <constraint firstAttribute="bottom" secondItem="kgy-Qg-Q1u" secondAttribute="bottom" id="xhh-ME-uKy"/>
+                                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="rCi-3R-jVB" secondAttribute="trailing" id="sDg-25-UBg"/>
+                                <constraint firstAttribute="width" priority="1" id="Upv-1g-Wid"/>
+                                <constraint firstItem="Upv-1a-Txt" firstAttribute="top" secondItem="kgy-Qg-Q1u" secondAttribute="bottom" constant="2" id="Upv-1d-Top"/>
+                                <constraint firstItem="Upv-1a-Txt" firstAttribute="leading" secondItem="SKf-og-KKV" secondAttribute="leading" id="Upv-1e-Lea"/>
+                                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Upv-1a-Txt" secondAttribute="trailing" id="Upv-1f-Tra"/>
+                                <constraint firstAttribute="bottom" secondItem="Upv-1a-Txt" secondAttribute="bottom" id="xhh-ME-uKy"/>
                             </constraints>
                         </customView>
                     </subviews>

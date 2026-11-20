@@ -8,9 +8,7 @@
 
 #import "KYAAppDelegate.h"
 #import <KYACommon/KYACommon.h>
-#import "KYAAppUpdater.h"
 #import "KYASettingsWindow.h"
-#import "KYAUpdateSettingsViewController.h"
 
 @interface KYAAppDelegate ()
 @property (weak, nonatomic, nullable) KYASettingsWindow *settingsWindow;
@@ -20,10 +18,6 @@
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification
 {
-#if KYA_APP_UPDATER_ENABLED
-    [KYAAppUpdater defaultAppUpdater];
-#endif
-    
     if(@available(macOS 13.0, *))
     {
         [NSApplication.sharedApplication kya_migrateLaunchAtLoginToAppServiceIfNeeded];
@@ -58,11 +52,7 @@
     AutoVar settingsWindow = self.settingsWindow;
     if(settingsWindow == nil)
     {
-        NSArray<NSTabViewItem *> *additionalTabViewItems;
-#if KYA_APP_UPDATER_ENABLED
-        additionalTabViewItems = @[KYAUpdateSettingsViewController.preferredTabViewItem];
-#endif
-        settingsWindow = [[KYASettingsWindow alloc] initWithAdditionalTabViewItems:additionalTabViewItems];
+        settingsWindow = [[KYASettingsWindow alloc] initWithAdditionalTabViewItems:nil];
         self.settingsWindow = settingsWindow;
     }
     [settingsWindow makeKeyAndOrderFront:sender];

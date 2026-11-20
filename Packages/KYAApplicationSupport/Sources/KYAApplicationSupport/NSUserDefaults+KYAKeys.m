@@ -50,10 +50,6 @@ KYA_GENERATE_BOOL_PROPERTY(isMenuBarIconHighlightDisabled,
                            menuBarIconHighlightDisabled,
                            MenuBarIconHighlightDisabled);
 
-KYA_GENERATE_BOOL_PROPERTY(arePreReleaseUpdatesEnabled,
-                           preReleaseUpdatesEnabled,
-                           PreReleaseUpdatesEnabled);
-
 KYA_GENERATE_BOOL_PROPERTY(isQuitOnTimerExpirationEnabled,
                            quitOnTimerExpirationEnabled,
                            IsQuitOnTimerExpirationEnabled);

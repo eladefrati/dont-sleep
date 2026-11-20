@@ -54,10 +54,6 @@ KYA_GENERATE_BOOL_TEST(isMenuBarIconHighlightDisabled,
                        menuBarIconHighlightDisabled,
                        KYAUserDefaultsKeyMenuBarIconHighlightDisabled);
 
-KYA_GENERATE_BOOL_TEST(arePreReleaseUpdatesEnabled,
-                       preReleaseUpdatesEnabled,
-                       KYAUserDefaultsKeyPreReleaseUpdatesEnabled);
-
 KYA_GENERATE_BOOL_TEST(isQuitOnTimerExpirationEnabled,
                        quitOnTimerExpirationEnabled,
                        KYAUserDefaultsKeyIsQuitOnTimerExpirationEnabled);

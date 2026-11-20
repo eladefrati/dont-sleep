@@ -3,7 +3,6 @@ VERSION = 1.6.6
 
 SCHEME = $(NAME)
 TARGET = $(NAME)
-DIST_TARGET = $(NAME) (Direct)
 WORKSPACE = $(NAME).xcworkspace
 
 BUILD_DIR = build

@@ -125,7 +125,7 @@
                 </stackView>
                 <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" preferredMaxLayoutWidth="414" translatesAutoresizingMaskIntoConstraints="NO" id="0z6-k0-MhO">
                     <rect key="frame" x="18" y="56" width="414" height="14"/>
-                    <textFieldCell key="cell" title="The default activation duration is used when you click on the menu bar icon." id="4tU-j1-N4m">
+                    <textFieldCell key="cell" title="The default activation duration is preselected in the panel and used when you Option-click the menu bar icon." id="4tU-j1-N4m">
                         <font key="font" metaFont="message" size="11"/>
                         <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>

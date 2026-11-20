@@ -116,115 +116,13 @@
       }
     },
     "4tU-j1-N4m.title" : {
-      "comment" : "Class = \"NSTextFieldCell\"; title = \"The default activation duration is used when you click on the menu bar icon.\"; ObjectID = \"4tU-j1-N4m\";",
+      "comment" : "Class = \"NSTextFieldCell\"; title = \"The default activation duration is preselected in the panel and used when you Option-click the menu bar icon.\"; ObjectID = \"4tU-j1-N4m\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standard akitiveringstid bliver brugt ved klik på menulinje-ikonet"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Standard-Aktivierungsdauer wird benutzt, wenn du auf das Menüleistensymbol klickst."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Προεπιλεγμένη διάρκεια ενεργοποιείται όταν κλικάρεται το εικονίδιο του μενού."
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The default activation duration is used when you click on the menu bar icon."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La duración de activación predeterminada es usada cuando hagas clic en el ícono de la barra de menú."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oletuskesto aktivoituu, kun valikon kuvaketta napsautetaan."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La durée d'activation par défaut est utilisée quand vous cliquez sur l'icône du menu."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "जब आप मेनू बार आइकन पर क्लिक करते हैं तो डिफ़ॉल्ट सक्रियण अवधि का उपयोग किया जाता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durasi aktivasi standar digunakan ketika Anda mengklik ikon bilah menu."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La durata predefinita quando clicchi l'icona nella menu bar."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "デフォルトのアクティブ時間はメニューバーアイコンをクリックした際に使用されます"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Длительность активации по умолчанию используется при нажатии на значок строки меню."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Predvolená doba trvania sa použije po kliknutí na ikonu v lište."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menü çubuğu simgesine tıkladığınızda varsayılan etkinleştirme süresi kullanılır."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Обрана тут тривалість активується за замовчуванням при кліку на іконку додатку в MacOS меню."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khoảng thời gian mặc định sẽ được sử dụng khi bạn bấm vào biểu tượng trên thanh menu."
-          }
-        },
-        "zh" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "点击菜单栏图标会使用默认的激活时长。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點擊選單列圖示，將立即斟滿杯子並使用預設時限。"
+            "value" : "The default activation duration is preselected in the panel and used when you Option-click the menu bar icon."
           }
         }
       }

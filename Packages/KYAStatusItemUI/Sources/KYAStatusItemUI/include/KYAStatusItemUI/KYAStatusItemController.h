@@ -41,12 +41,16 @@ typedef NS_ENUM(NSUInteger, KYAStatusItemAppearance)
 /// The designated initializer.
 - (instancetype)init NS_DESIGNATED_INITIALIZER;
 
+/// Closes the panel if it is shown.
+- (void)closePanel;
+
 @end
 
 @protocol KYAStatusItemControllerDataSource <NSObject>
 @optional
 /// The menu that is displayed when the status item is clicked.
-- (nullable NSMenu *)menuForStatusItemController:(KYAStatusItemController *)controller;
+/// The view controller shown in a popover below the menu bar icon on click.
+- (nullable NSViewController *)panelViewControllerForStatusItemController:(KYAStatusItemController *)controller;
 @end
 
 @protocol KYAStatusItemControllerDelegate <NSObject>

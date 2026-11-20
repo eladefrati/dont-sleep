@@ -1,0 +1,41 @@
+//
+//  KYAActivationPanelViewController.h
+//  KeepingYouAwake
+//
+
+#import <Cocoa/Cocoa.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+@protocol KYAActivationPanelViewControllerDelegate;
+
+/// The panel shown from the menu bar icon: pick or type a duration, choose whether the
+/// display may sleep, and start; while active, see the time left and stop.
+@interface KYAActivationPanelViewController : NSViewController
+
+@property (weak, nonatomic, nullable) id<KYAActivationPanelViewControllerDelegate> delegate;
+
+@end
+
+@protocol KYAActivationPanelViewControllerDelegate <NSObject>
+
+/// Whether an activation is running.
+- (BOOL)isActiveForActivationPanel:(KYAActivationPanelViewController *)panel;
+
+/// When the running activation ends, or nil when it runs indefinitely.
+- (nullable NSDate *)fireDateForActivationPanel:(KYAActivationPanelViewController *)panel;
+
+/// Whether the running activation lets the display sleep.
+- (BOOL)allowsDisplaySleepForActivationPanel:(KYAActivationPanelViewController *)panel;
+
+- (void)activationPanel:(KYAActivationPanelViewController *)panel
+    didRequestActivationWithTimeInterval:(NSTimeInterval)timeInterval
+                       allowDisplaySleep:(BOOL)allowDisplaySleep;
+
+- (void)activationPanelDidRequestDeactivation:(KYAActivationPanelViewController *)panel;
+
+- (void)activationPanelDidRequestSettings:(KYAActivationPanelViewController *)panel;
+
+@end
+
+NS_ASSUME_NONNULL_END

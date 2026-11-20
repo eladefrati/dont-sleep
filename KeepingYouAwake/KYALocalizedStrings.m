@@ -16,13 +16,10 @@
 
 #pragma mark - Main Menu
 
-#define KYA_L10N_ACTIVATE_FOR_DURATION NSLocalizedString(@"Activate for Duration", @"Activate for Duration")
 #define KYA_L10N_SETTINGS_ELLIPSIS NSLocalizedString(@"Settings…", @"Settings…")
 #define KYA_L10N_QUIT NSLocalizedString(@"Quit", @"Quit")
 
 #pragma mark -
-
-#define KYA_L10N_IS_DEFAULT_SUFFIX NSLocalizedString(@"(Default)", @"(Default)")
 
 #define KYA_L10N_DURATION_ALREADY_ADDED NSLocalizedString(@"This duration has already been added.", @"This duration has already been added.")
 
@@ -31,6 +28,16 @@
 #define KYA_L10N_INDEFINITELY NSLocalizedString(@"Indefinitely", @"Indefinitely")
 
 #define KYA_L10N_VERSION NSLocalizedString(@"Version", @"Version")
+
+#pragma mark - Panel
+
+#define KYA_L10N_PANEL_KEEP_AWAKE_FOR NSLocalizedString(@"Keep awake for", @"Keep awake for")
+#define KYA_L10N_PANEL_DURATION_PLACEHOLDER NSLocalizedString(@"1h30, 90m or until 18:00", @"1h30, 90m or until 18:00")
+#define KYA_L10N_PANEL_DURATION_INVALID NSLocalizedString(@"Type a duration like 1h30 or 90m, or a time like until 18:00.", @"Type a duration like 1h30 or 90m, or a time like until 18:00.")
+#define KYA_L10N_PANEL_START NSLocalizedString(@"Start", @"Start")
+#define KYA_L10N_PANEL_STOP NSLocalizedString(@"Stop", @"Stop")
+#define KYA_L10N_PANEL_ACTIVE_DISPLAY_STAYS_ON NSLocalizedString(@"Preventing sleep, display stays on", @"Preventing sleep, display stays on")
+#define KYA_L10N_PANEL_ACTIVE_DISPLAY_MAY_SLEEP NSLocalizedString(@"Preventing sleep, display may sleep", @"Preventing sleep, display may sleep")
 
 #pragma mark - Notifications
 
@@ -56,4 +63,3 @@
 #define KYA_L10N_DURATIONS_ALERT_REALLY_RESET_TITLE NSLocalizedString(@"Reset Activation Durations", @"Reset Activation Durations")
 #define KYA_L10N_DURATIONS_ALERT_REALLY_RESET_MESSAGE NSLocalizedString(@"Do you really want to reset the activation durations to the default values?", @"Do you really want to reset the activation durations to the default values?")
 
-#define KYA_L10N_SET_DEFAULT_ACTIVATION_DURATION(_str) [NSString stringWithFormat:NSLocalizedString(@"Set Default: %@", @"Set Default: %@"), (NSString *)(_str)]

@@ -9,28 +9,24 @@
 #import "KYAAppController.h"
 #import <KYACommon/KYACommon.h>
 #import "KYALocalizedStrings.h"
-#import "KYAMainMenu.h"
 #import "KYABatteryCapacityThreshold.h"
-#import "KYAActivationDurationsMenuController.h"
+#import "KYAActivationPanelViewController.h"
+#import <KYAActivationDurations/KYAActivationDurations.h>
 #import "KYAActivationUserNotification.h"
 
 // Deprecated!
 #define KYA_MINUTES(m) (m * 60.0f)
 #define KYA_HOURS(h) (h * 3600.0f)
 
-@interface KYAAppController () <KYAStatusItemControllerDataSource, KYAStatusItemControllerDelegate, KYAActivationDurationsMenuControllerDelegate, KYASleepWakeTimerDelegate>
+@interface KYAAppController () <KYAStatusItemControllerDataSource, KYAStatusItemControllerDelegate, KYAActivationPanelViewControllerDelegate, KYASleepWakeTimerDelegate>
 @property (nonatomic, readwrite) KYASleepWakeTimer *sleepWakeTimer;
 @property (nonatomic, readwrite) KYAStatusItemController *statusItemController;
-@property (nonatomic) KYAActivationDurationsMenuController *menuController;
 
 @property (nonatomic) NSTimeInterval workspaceScheduledTimeInterval;
 @property (nonatomic) BOOL workspaceScheduledAllowsDisplaySleep;
 
 // Battery Status
 @property (nonatomic, direct, getter=isBatteryOverrideEnabled) BOOL batteryOverrideEnabled;
-
-// Menu
-@property (nonatomic) NSMenu *menu;
 @end
 
 @implementation KYAAppController
@@ -46,7 +42,6 @@
         [self configureSleepWakeTimer];
         [self configureEventHandler];
         [self configureUserNotificationCenter];
-        [self configureMainMenu];
 
         Auto center = NSNotificationCenter.defaultCenter;
         [center addObserver:self
@@ -75,17 +70,6 @@
     [center removeObserver:self name:kKYABatteryCapacityThresholdDidChangeNotification object:nil];
     
     [self unregisterFromWorkspaceSessionNotifications];
-}
-
-#pragma mark - Main Menu
-
-- (void)configureMainMenu
-{
-    Auto menuController = [KYAActivationDurationsMenuController new];
-    menuController.delegate = self;
-    self.menuController = menuController;
-    
-    self.menu = KYACreateMainMenuWithActivationDurationsSubMenu(menuController.menu);
 }
 
 #pragma mark - Status Item Controller
@@ -430,9 +414,11 @@
 
 #pragma mark - KYAStatusItemControllerDataSource
 
-- (NSMenu *)menuForStatusItemController:(KYAStatusItemController *)controller
+- (NSViewController *)panelViewControllerForStatusItemController:(KYAStatusItemController *)controller
 {
-    return self.menu;
+    Auto panel = [KYAActivationPanelViewController new];
+    panel.delegate = self;
+    return panel;
 }
 
 #pragma mark - KYAStatusItemControllerDelegate
@@ -449,34 +435,46 @@
     }
 }
 
-#pragma mark - KYAActivationDurationsMenuControllerDelegate
+#pragma mark - KYAActivationPanelViewControllerDelegate
 
-- (KYAActivationDuration *)currentActivationDuration
+- (BOOL)isActiveForActivationPanel:(KYAActivationPanelViewController *)panel
 {
-    Auto sleepWakeTimer = self.sleepWakeTimer;
-    if(![sleepWakeTimer isScheduled])
-    {
-        return nil;
-    }
-
-    NSTimeInterval seconds = sleepWakeTimer.scheduledTimeInterval;
-    return [[KYAActivationDuration alloc] initWithSeconds:seconds];
+    return [self.sleepWakeTimer isScheduled];
 }
 
-- (void)activationDurationsMenuController:(KYAActivationDurationsMenuController *)controller didSelectActivationDuration:(KYAActivationDuration *)activationDuration
+- (NSDate *)fireDateForActivationPanel:(KYAActivationPanelViewController *)panel
 {
+    return self.sleepWakeTimer.fireDate;
+}
+
+- (BOOL)allowsDisplaySleepForActivationPanel:(KYAActivationPanelViewController *)panel
+{
+    return self.sleepWakeTimer.allowsDisplaySleep;
+}
+
+- (void)activationPanel:(KYAActivationPanelViewController *)panel
+    didRequestActivationWithTimeInterval:(NSTimeInterval)timeInterval
+                       allowDisplaySleep:(BOOL)allowDisplaySleep
+{
+    [self.statusItemController closePanel];
     [self terminateTimer];
 
     AutoWeak weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        NSTimeInterval seconds = activationDuration.seconds;
-        [weakSelf activateTimerWithTimeInterval:seconds];
+        [weakSelf activateTimerWithTimeInterval:timeInterval allowDisplaySleep:allowDisplaySleep];
     });
 }
 
-- (NSDate *)fireDateForMenuController:(KYAActivationDurationsMenuController *)controller
+- (void)activationPanelDidRequestDeactivation:(KYAActivationPanelViewController *)panel
 {
-    return self.sleepWakeTimer.fireDate;
+    [self.statusItemController closePanel];
+    [self terminateTimer];
+}
+
+- (void)activationPanelDidRequestSettings:(KYAActivationPanelViewController *)panel
+{
+    [self.statusItemController closePanel];
+    [NSApplication.sharedApplication sendAction:NSSelectorFromString(@"showSettingsWindow:") to:nil from:self];
 }
 
 #pragma mark - KYASleepWakeTimerDelegate

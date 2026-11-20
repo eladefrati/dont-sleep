@@ -31,6 +31,9 @@ typedef void (^KYASleepWakeTimerCompletionBlock)(BOOL cancelled);
 /// The initial time interval that was set to schedule the timer.
 @property (nonatomic, readonly) NSTimeInterval scheduledTimeInterval;
 
+/// Whether the current or last scheduled run lets the display sleep.
+@property (nonatomic, readonly) BOOL allowsDisplaySleep;
+
 /// Returns YES if a task is scheduled and running.
 @property (readonly, nonatomic, getter=isScheduled) BOOL scheduled;
 
@@ -45,6 +48,15 @@ typedef void (^KYASleepWakeTimerCompletionBlock)(BOOL cancelled);
 /// @param timeInterval A time interval in seconds
 /// @param completion An optional completion block
 - (void)scheduleWithTimeInterval:(NSTimeInterval)timeInterval
+                      completion:(nullable KYASleepWakeTimerCompletionBlock)completion;
+
+/// Schedule the Caffeinate Task like `scheduleWithTimeInterval:completion:`, choosing for this
+/// run whether the display may sleep instead of reading the "allow display sleep" setting.
+/// @param timeInterval A time interval in seconds
+/// @param allowDisplaySleep YES keeps only the system awake, NO also keeps the display on
+/// @param completion An optional completion block
+- (void)scheduleWithTimeInterval:(NSTimeInterval)timeInterval
+               allowDisplaySleep:(BOOL)allowDisplaySleep
                       completion:(nullable KYASleepWakeTimerCompletionBlock)completion;
 
 /// Invalidates the timer, cancels the Caffeinate Task and resets

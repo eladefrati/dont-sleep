@@ -24,6 +24,7 @@
 @property (nonatomic) KYAActivationDurationsMenuController *menuController;
 
 @property (nonatomic) NSTimeInterval workspaceScheduledTimeInterval;
+@property (nonatomic) BOOL workspaceScheduledAllowsDisplaySleep;
 
 // Battery Status
 @property (nonatomic, direct, getter=isBatteryOverrideEnabled) BOOL batteryOverrideEnabled;
@@ -119,6 +120,12 @@
 
 - (void)activateTimerWithTimeInterval:(NSTimeInterval)timeInterval
 {
+    BOOL allowDisplaySleep = NSUserDefaults.standardUserDefaults.kya_shouldAllowDisplaySleep;
+    [self activateTimerWithTimeInterval:timeInterval allowDisplaySleep:allowDisplaySleep];
+}
+
+- (void)activateTimerWithTimeInterval:(NSTimeInterval)timeInterval allowDisplaySleep:(BOOL)allowDisplaySleep
+{
     // Do not allow negative time intervals
     if(timeInterval < 0)
     {
@@ -138,7 +145,9 @@
             [NSApplication.sharedApplication terminate:nil];
         }
     };
-    [self.sleepWakeTimer scheduleWithTimeInterval:timeInterval completion:timerCompletion];
+    [self.sleepWakeTimer scheduleWithTimeInterval:timeInterval
+                                allowDisplaySleep:allowDisplaySleep
+                                       completion:timerCompletion];
 
     // Post activation notification
     Auto fireDate = self.sleepWakeTimer.fireDate;
@@ -306,7 +315,8 @@
     Auto defaults = NSUserDefaults.standardUserDefaults;
     if([defaults kya_isDeactivateOnUserSwitchEnabled] && self.workspaceScheduledTimeInterval >= 0)
     {
-        [self activateTimerWithTimeInterval:self.workspaceScheduledTimeInterval];
+        [self activateTimerWithTimeInterval:self.workspaceScheduledTimeInterval
+                          allowDisplaySleep:self.workspaceScheduledAllowsDisplaySleep];
         self.workspaceScheduledTimeInterval = -1;
     }
 }
@@ -317,6 +327,7 @@
     if([defaults kya_isDeactivateOnUserSwitchEnabled] && [self.sleepWakeTimer isScheduled])
     {
         self.workspaceScheduledTimeInterval = self.sleepWakeTimer.scheduledTimeInterval;
+        self.workspaceScheduledAllowsDisplaySleep = self.sleepWakeTimer.allowsDisplaySleep;
         [self terminateTimer];
     }
 }

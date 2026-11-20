@@ -14,6 +14,7 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 @interface KYASleepWakeTimer ()
 @property (copy, nonatomic, readwrite) NSDate *fireDate;
 @property (nonatomic, readwrite) NSTimeInterval scheduledTimeInterval;
+@property (nonatomic, readwrite) BOOL allowsDisplaySleep;
 @property (nonatomic) NSTask *caffeinateTask;
 @property (nonatomic) os_log_t log;
 @end
@@ -49,6 +50,14 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 
 - (void)scheduleWithTimeInterval:(NSTimeInterval)timeInterval completion:(KYASleepWakeTimerCompletionBlock)completion
 {
+    BOOL allowDisplaySleep = NSUserDefaults.standardUserDefaults.kya_shouldAllowDisplaySleep;
+    [self scheduleWithTimeInterval:timeInterval allowDisplaySleep:allowDisplaySleep completion:completion];
+}
+
+- (void)scheduleWithTimeInterval:(NSTimeInterval)timeInterval
+               allowDisplaySleep:(BOOL)allowDisplaySleep
+                      completion:(KYASleepWakeTimerCompletionBlock)completion
+{
     os_log(self.log, "%{public}@ will activate with time interval %{public}@.", self, @(timeInterval));
     
     Auto delegate = self.delegate;
@@ -70,7 +79,8 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
     }
 
     // Spawn caffeinate
-    [self spawnCaffeinateTaskForTimeInterval:timeInterval];
+    self.allowsDisplaySleep = allowDisplaySleep;
+    [self spawnCaffeinateTaskForTimeInterval:timeInterval allowDisplaySleep:allowDisplaySleep];
 }
 
 - (void)invalidate
@@ -92,11 +102,10 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 
 #pragma mark - Caffeinate Task Handling
 
-- (void)spawnCaffeinateTaskForTimeInterval:(NSTimeInterval)timeInterval
+- (void)spawnCaffeinateTaskForTimeInterval:(NSTimeInterval)timeInterval allowDisplaySleep:(BOOL)allowDisplaySleep
 {
-    Auto defaults = NSUserDefaults.standardUserDefaults;
     Auto arguments = [NSMutableArray<NSString *> new];
-    if([defaults kya_shouldAllowDisplaySleep])
+    if(allowDisplaySleep)
     {
         [arguments addObject:@"-i"];
     }

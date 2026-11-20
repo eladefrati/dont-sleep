@@ -32,7 +32,6 @@
 		DA658E8421CE93310049F4C1 /* KeepingYouAwake Launcher.app in Embed Launcher */ = {isa = PBXBuildFile; fileRef = DA658E6B21CE907B0049F4C1 /* KeepingYouAwake Launcher.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DA814383281D59970004BE71 /* KYAStatusItemUI in Frameworks */ = {isa = PBXBuildFile; productRef = DA814382281D59970004BE71 /* KYAStatusItemUI */; };
 		DA82B1161C2426E400FA46E0 /* KYAGeneralSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = DA82B1151C2426E400FA46E0 /* KYAGeneralSettingsViewController.m */; };
-		DA898C6F2A3EEE460005A48A /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = DA898C6E2A3EEE460005A48A /* Credits.rtf */; };
 		DA898C732A3EEE8D0005A48A /* KYASettingsWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = DA898C722A3EEE8D0005A48A /* KYASettingsWindow.m */; };
 		DA8AF45F2E50594C00EBD156 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = DA8AF45E2E50594C00EBD156 /* AppIcon.icon */; };
 		DA96767F27CA720E00A9DCB8 /* KYABatterySettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = DA96768227CA720E00A9DCB8 /* KYABatterySettingsViewController.xib */; };
@@ -129,7 +128,6 @@
 		DA753D391C3714A800955BE3 /* KYABatteryCapacityThreshold.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KYABatteryCapacityThreshold.h; sourceTree = "<group>"; };
 		DA82B1141C2426E400FA46E0 /* KYAGeneralSettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KYAGeneralSettingsViewController.h; sourceTree = "<group>"; };
 		DA82B1151C2426E400FA46E0 /* KYAGeneralSettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KYAGeneralSettingsViewController.m; sourceTree = "<group>"; };
-		DA898C6E2A3EEE460005A48A /* Credits.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Credits.rtf; sourceTree = SOURCE_ROOT; };
 		DA898C712A3EEE8D0005A48A /* KYASettingsWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KYASettingsWindow.h; sourceTree = "<group>"; };
 		DA898C722A3EEE8D0005A48A /* KYASettingsWindow.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KYASettingsWindow.m; sourceTree = "<group>"; };
 		DA898C762A3EF6080005A48A /* KYASettingsLocalizedStrings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KYASettingsLocalizedStrings.m; sourceTree = "<group>"; };
@@ -388,7 +386,6 @@
 				DA13771925E969FF00FB0FAD /* Assets.xcassets */,
 				DAE9C00D26107E1A00F9ED76 /* Configuration.xcconfig */,
 				DA085D0F21D6BAB6003D9B1B /* container-migration.plist */,
-				DA898C6E2A3EEE460005A48A /* Credits.rtf */,
 				DA637B3D19F14693004C8838 /* Info.plist */,
 				DA0CA9FE21D0111600879C8B /* KeepingYouAwake.entitlements */,
 				DA4F7F502A3F21E100C7C076 /* Localizable.xcstrings */,
@@ -532,7 +529,6 @@
 			files = (
 				DA4835F026F8CF100073A062 /* KYAAdvancedSettingsViewController.xib in Resources */,
 				DA4F7F472A3F218D00C7C076 /* KYASettings.xcstrings in Resources */,
-				DA898C6F2A3EEE460005A48A /* Credits.rtf in Resources */,
 				DAD9834926F8A9AE00234FB8 /* KYAAboutSettingsViewController.xib in Resources */,
 				DA085D1021D6BAB6003D9B1B /* container-migration.plist in Resources */,
 				DAD983A726F9C46600234FB8 /* KYAAddDurationViewController.xib in Resources */,

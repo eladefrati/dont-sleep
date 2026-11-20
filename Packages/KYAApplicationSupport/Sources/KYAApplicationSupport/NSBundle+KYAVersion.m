@@ -11,7 +11,6 @@
 
 static NSString * const KYAShortVersionKey = @"CFBundleShortVersionString";
 static NSString * const KYABundleVersionKey = @"CFBundleVersion";
-static NSString * const KYACopyrightKey = @"NSHumanReadableCopyright";
 
 @implementation NSBundle (KYAVersion)
 
@@ -30,13 +29,6 @@ static NSString * const KYACopyrightKey = @"NSHumanReadableCopyright";
     return [NSString stringWithFormat:@"%@ (%@)",
             self.kya_shortVersionString,
             self.kya_buildVersionString];
-}
-
-#pragma mark - Copyright String
-
-- (NSString *)kya_localizedCopyrightString
-{
-    return self.infoDictionary[KYACopyrightKey];
 }
 
 @end

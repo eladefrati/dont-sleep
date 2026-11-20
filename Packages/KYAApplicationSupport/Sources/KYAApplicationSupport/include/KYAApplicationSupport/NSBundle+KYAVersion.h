@@ -26,10 +26,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// e.g. 1.2.3 (1020301)
 @property (copy, nonatomic, readonly) NSString *kya_fullVersionString;
 
-/// Returns the `NSHumanReadableCopyright` Info.plist value for
-/// the human-readable copyright.
-@property (copy, nonatomic, readonly) NSString *kya_localizedCopyrightString;
-
 @end
 
 NS_ASSUME_NONNULL_END

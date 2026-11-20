@@ -39,9 +39,4 @@
     XCTAssertEqualObjects(self.bundle.kya_fullVersionString, @"1.2.3 (1020301)");
 }
 
-- (void)testLocalizedCopyrightString
-{
-    XCTAssertEqualObjects(self.bundle.kya_localizedCopyrightString, @"A human-readable copyright.");
-}
-
 @end

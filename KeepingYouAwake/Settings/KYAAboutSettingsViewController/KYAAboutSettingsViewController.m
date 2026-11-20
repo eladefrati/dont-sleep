@@ -33,19 +33,4 @@
             NSBundle.mainBundle.kya_fullVersionString];
 }
 
-- (NSString *)copyrightText
-{
-    return NSBundle.mainBundle.kya_localizedCopyrightString;
-}
-
-- (id)creditsFileURL
-{
-    return [NSBundle.mainBundle URLForResource:@"Credits" withExtension:@"rtf"];
-}
-
-- (BOOL)isEditable
-{
-    return NO;
-}
-
 @end

@@ -11,9 +11,9 @@
 // These strings must be provided by the main bundle.
 
 #define KYA_L10N_CLICK_TO_ALLOW_SLEEP \
-    NSLocalizedString(@"Click for options\nOption-click to allow sleep", \
-    @"Click for options\nOption-click to allow sleep")
+    NSLocalizedString(@"Click for options\nOption-click to allow sleep\nControl-click for settings", \
+    @"Click for options\nOption-click to allow sleep\nControl-click for settings")
 
 #define KYA_L10N_CLICK_TO_PREVENT_SLEEP \
-    NSLocalizedString(@"Click for options\nOption-click to prevent sleep", \
-    @"Click for options\nOption-click to prevent sleep")
+    NSLocalizedString(@"Click for options\nOption-click to prevent sleep\nControl-click for settings", \
+    @"Click for options\nOption-click to prevent sleep\nControl-click for settings")

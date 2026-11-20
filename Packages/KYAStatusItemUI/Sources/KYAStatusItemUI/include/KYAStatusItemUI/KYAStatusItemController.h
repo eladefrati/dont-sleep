@@ -58,6 +58,8 @@ typedef NS_ENUM(NSUInteger, KYAStatusItemAppearance)
 /// Notifies the delegate that the primary click action was invoked.
 /// @param controller The delegating status item controller
 - (void)statusItemControllerShouldPerformPrimaryAction:(KYAStatusItemController *)controller;
+/// Control-click on the menu bar icon.
+- (void)statusItemControllerShouldShowSettings:(KYAStatusItemController *)controller;
 @end
 
 NS_ASSUME_NONNULL_END

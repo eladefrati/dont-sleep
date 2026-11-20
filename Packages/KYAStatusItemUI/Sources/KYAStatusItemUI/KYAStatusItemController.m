@@ -65,6 +65,17 @@
     Auto delegate = self.delegate;
     Auto event = NSApplication.sharedApplication.currentEvent;
     
+    // Control-click opens the settings.
+    if((event.modifierFlags & NSEventModifierFlagControl) && event.type != NSEventTypeRightMouseUp)
+    {
+        [self closePanel];
+        if([delegate respondsToSelector:@selector(statusItemControllerShouldShowSettings:)])
+        {
+            [delegate statusItemControllerShouldShowSettings:self];
+        }
+        return;
+    }
+
     // Option-click starts or stops right away; every other click opens the panel.
     if((event.modifierFlags & NSEventModifierFlagOption) && event.type != NSEventTypeRightMouseUp)
     {

@@ -56,6 +56,9 @@
         self.settingsWindow = settingsWindow;
     }
     [settingsWindow makeKeyAndOrderFront:sender];
+    // Activation is only a request since macOS 14 and can be refused when the app was not
+    // active, e.g. on control-click of the menu bar icon; bring the window up regardless.
+    [settingsWindow orderFrontRegardless];
 }
 
 @end

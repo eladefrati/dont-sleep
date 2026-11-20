@@ -435,6 +435,11 @@
     }
 }
 
+- (void)statusItemControllerShouldShowSettings:(KYAStatusItemController *)controller
+{
+    [NSApplication.sharedApplication sendAction:NSSelectorFromString(@"showSettingsWindow:") to:nil from:self];
+}
+
 #pragma mark - KYAActivationPanelViewControllerDelegate
 
 - (BOOL)isActiveForActivationPanel:(KYAActivationPanelViewController *)panel

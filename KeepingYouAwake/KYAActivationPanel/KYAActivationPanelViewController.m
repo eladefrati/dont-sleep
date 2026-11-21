@@ -191,6 +191,7 @@ static const CGFloat KYAPanelInset = 16.0f;
     BOOL active = [delegate isActiveForActivationPanel:self];
     self.idleStack.hidden = active;
     self.activeStack.hidden = !active;
+    [self fitPopoverToContent];
     if(!active) { return; }
 
     BOOL allowDisplaySleep = [delegate allowsDisplaySleepForActivationPanel:self];
@@ -203,6 +204,18 @@ static const CGFloat KYAPanelInset = 16.0f;
     self.remainingLabel.stringValue = fireDate != nil
         ? fireDate.kya_localizedRemainingTime
         : KYA_L10N_INDEFINITELY;
+}
+
+/// The popover takes its size from the view before either state is hidden, so it would keep
+/// room for both; the fitting size is set again whenever the visible state can change.
+- (void)fitPopoverToContent
+{
+    [self.view layoutSubtreeIfNeeded];
+    NSSize size = self.view.fittingSize;
+    if(!NSEqualSizes(size, self.preferredContentSize))
+    {
+        self.preferredContentSize = size;
+    }
 }
 
 /// The duration in the field: a picked preset, or typed text read by the parser.
@@ -241,6 +254,7 @@ static const CGFloat KYAPanelInset = 16.0f;
     if(timeInterval == KYAActivationDurationParseFailed)
     {
         self.errorLabel.hidden = NO;
+        [self fitPopoverToContent];
         NSBeep();
         return;
     }

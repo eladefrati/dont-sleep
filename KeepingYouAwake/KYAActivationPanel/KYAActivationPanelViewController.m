@@ -13,18 +13,40 @@
 
 static const CGFloat KYAPanelWidth = 260.0f;
 static const CGFloat KYAPanelInset = 16.0f;
+// Inner padding of the grouped rows, and the height of a row that holds one control.
+static const CGFloat KYAGroupInset = 10.0f;
+static const CGFloat KYAGroupRowHeight = 38.0f;
+
+/// The green dot before the status line of a running activation.
+@interface KYAStatusDot : NSView
+@end
+
+@implementation KYAStatusDot
+
+- (NSSize)intrinsicContentSize
+{
+    return NSMakeSize(8.0f, 8.0f);
+}
+
+- (void)drawRect:(NSRect)dirtyRect
+{
+    [NSColor.systemGreenColor setFill];
+    [[NSBezierPath bezierPathWithOvalInRect:self.bounds] fill];
+}
+
+@end
 
 @interface KYAActivationPanelViewController () <NSComboBoxDelegate>
 // Idle state
 @property (nonatomic) NSStackView *idleStack;
 @property (nonatomic) NSComboBox *durationField;
-@property (nonatomic) NSTextField *errorLabel;
-@property (nonatomic) NSButton *displaySleepCheckbox;
+@property (nonatomic) NSTextField *formatHintLabel;
+@property (nonatomic) NSSwitch *displaySleepSwitch;
 // Active state
 @property (nonatomic) NSStackView *activeStack;
 @property (nonatomic) NSTextField *statusLabel;
 @property (nonatomic) NSTextField *remainingLabel;
-@property (nonatomic) NSButton *activeDisplaySleepCheckbox;
+@property (nonatomic) NSSwitch *activeDisplaySleepSwitch;
 // Durations offered in the field, in the order of its items
 @property (nonatomic, copy) NSArray<KYAActivationDuration *> *durations;
 @property (nonatomic, nullable) NSTimer *refreshTimer;
@@ -36,50 +58,150 @@ static const CGFloat KYAPanelInset = 16.0f;
 
 - (void)loadView
 {
-    Auto root = [NSStackView stackViewWithViews:@[[self makeIdleStack], [self makeActiveStack], [self makeFooter]]];
+    // The separator reaches 6 pt and the footer buttons 12 pt past the content edges, so the
+    // footer titles line up with the content; the stack centres each view at its own width.
+    Auto separator = [NSBox new];
+    separator.boxType = NSBoxSeparator;
+
+    Auto root = [NSStackView stackViewWithViews:@[[self makeIdleStack], [self makeActiveStack], separator, [self makeFooter]]];
     root.orientation = NSUserInterfaceLayoutOrientationVertical;
-    root.alignment = NSLayoutAttributeLeading;
+    root.alignment = NSLayoutAttributeCenterX;
     root.spacing = 12.0f;
-    root.edgeInsets = NSEdgeInsetsMake(KYAPanelInset, KYAPanelInset, KYAPanelInset, KYAPanelInset);
+    root.edgeInsets = NSEdgeInsetsMake(14.0f, KYAPanelInset, 8.0f, KYAPanelInset);
     [root.widthAnchor constraintEqualToConstant:KYAPanelWidth].active = YES;
-    for(NSView *view in root.arrangedSubviews)
-    {
-        [view.widthAnchor constraintEqualToAnchor:root.widthAnchor constant:-2 * KYAPanelInset].active = YES;
-    }
+    [self.idleStack.widthAnchor constraintEqualToAnchor:root.widthAnchor constant:-2 * KYAPanelInset].active = YES;
+    [self.activeStack.widthAnchor constraintEqualToAnchor:root.widthAnchor constant:-2 * KYAPanelInset].active = YES;
+    [separator.widthAnchor constraintEqualToAnchor:root.widthAnchor constant:-2 * (KYAPanelInset - 6.0f)].active = YES;
+    [root.arrangedSubviews.lastObject.widthAnchor constraintEqualToAnchor:root.widthAnchor constant:-2 * (KYAPanelInset - 12.0f)].active = YES;
     self.view = root;
+}
+
+/// A box of grouped rows, drawn as System Settings draws a form group.
+- (NSBox *)makeGroupWithViews:(NSArray<NSView *> *)views
+{
+    Auto stack = [NSStackView stackViewWithViews:views];
+    stack.orientation = NSUserInterfaceLayoutOrientationVertical;
+    stack.alignment = NSLayoutAttributeCenterX;
+    stack.spacing = 0.0f;
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+
+    Auto group = [NSBox new];
+    group.boxType = NSBoxCustom;
+    group.titlePosition = NSNoTitle;
+    group.contentViewMargins = NSZeroSize;
+    group.cornerRadius = 9.0f;
+    group.borderWidth = 0.5f;
+    group.fillColor = [NSColor colorWithName:nil dynamicProvider:^NSColor *(NSAppearance *appearance) {
+        BOOL dark = [appearance bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua, NSAppearanceNameDarkAqua]] == NSAppearanceNameDarkAqua;
+        return dark ? [NSColor colorWithWhite:1.0f alpha:0.06f] : [NSColor colorWithWhite:0.0f alpha:0.035f];
+    }];
+    group.borderColor = [NSColor colorWithName:nil dynamicProvider:^NSColor *(NSAppearance *appearance) {
+        BOOL dark = [appearance bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua, NSAppearanceNameDarkAqua]] == NSAppearanceNameDarkAqua;
+        return dark ? [NSColor colorWithWhite:1.0f alpha:0.08f] : [NSColor colorWithWhite:0.0f alpha:0.06f];
+    }];
+    [group.contentView addSubview:stack];
+    [NSLayoutConstraint activateConstraints:@[
+        [stack.topAnchor constraintEqualToAnchor:group.contentView.topAnchor],
+        [stack.bottomAnchor constraintEqualToAnchor:group.contentView.bottomAnchor],
+        [stack.leadingAnchor constraintEqualToAnchor:group.contentView.leadingAnchor],
+        [stack.trailingAnchor constraintEqualToAnchor:group.contentView.trailingAnchor],
+    ]];
+    for(NSView *view in views)
+    {
+        [view.widthAnchor constraintEqualToAnchor:stack.widthAnchor constant:-2 * KYAGroupInset].active = YES;
+    }
+    return group;
+}
+
+/// A row with a label on the left and a control on the right.
+- (NSStackView *)makeRowWithLabel:(NSString *)label control:(NSView *)control
+{
+    Auto title = [NSTextField labelWithString:label];
+    Auto spacer = [NSView new];
+    [spacer setContentHuggingPriority:NSLayoutPriorityDefaultLow - 1
+                       forOrientation:NSLayoutConstraintOrientationHorizontal];
+
+    Auto row = [NSStackView stackViewWithViews:@[title, spacer, control]];
+    row.orientation = NSUserInterfaceLayoutOrientationHorizontal;
+    row.alignment = NSLayoutAttributeCenterY;
+    row.spacing = 8.0f;
+    [row.heightAnchor constraintGreaterThanOrEqualToConstant:KYAGroupRowHeight].active = YES;
+    return row;
+}
+
+- (NSBox *)makeGroupSeparator
+{
+    Auto separator = [NSBox new];
+    separator.boxType = NSBoxSeparator;
+    return separator;
+}
+
+- (NSSwitch *)makeDisplaySleepSwitchWithAction:(nullable SEL)action
+{
+    Auto toggle = [NSSwitch new];
+    toggle.controlSize = NSControlSizeSmall;
+    toggle.target = action != NULL ? self : nil;
+    toggle.action = action;
+    return toggle;
+}
+
+/// The Activate and Deactivate button: full width, large, a capsule where the system has one.
+- (NSButton *)makeMainButtonWithTitle:(NSString *)title action:(SEL)action
+{
+    Auto button = [NSButton buttonWithTitle:title target:self action:action];
+    button.controlSize = NSControlSizeLarge;
+    button.keyEquivalent = @"\r";
+    if(@available(macOS 26.0, *))
+    {
+        button.borderShape = NSControlBorderShapeCapsule;
+    }
+    return button;
 }
 
 - (NSStackView *)makeIdleStack
 {
-    Auto title = [NSTextField labelWithString:KYA_L10N_PANEL_KEEP_AWAKE_FOR];
-    title.textColor = NSColor.secondaryLabelColor;
-
     Auto field = [NSComboBox new];
     field.completes = YES;
     field.numberOfVisibleItems = 10;
     field.placeholderString = KYA_L10N_PANEL_DURATION_PLACEHOLDER;
     field.target = self;
     field.action = @selector(durationFieldDidSendAction:);
+    field.delegate = self;
+    [field.widthAnchor constraintEqualToConstant:104.0f].active = YES;
     self.durationField = field;
 
-    Auto error = [NSTextField wrappingLabelWithString:KYA_L10N_PANEL_DURATION_INVALID];
-    error.textColor = NSColor.systemRedColor;
-    error.font = [NSFont systemFontOfSize:NSFont.smallSystemFontSize];
-    error.hidden = YES;
-    self.errorLabel = error;
+    Auto durationRow = [self makeRowWithLabel:KYA_L10N_PANEL_KEEP_AWAKE_FOR control:field];
+    durationRow.edgeInsets = NSEdgeInsetsMake(0.0f, 0.0f, 2.0f, 0.0f);
 
-    Auto checkbox = [NSButton checkboxWithTitle:KYA_L10N_ALLOW_DISPLAY_SLEEP target:nil action:nil];
-    self.displaySleepCheckbox = checkbox;
+    // Always shown as a hint; it turns red when the typed text is not understood.
+    Auto hint = [NSTextField wrappingLabelWithString:KYA_L10N_PANEL_DURATION_INVALID];
+    hint.textColor = NSColor.secondaryLabelColor;
+    hint.font = [NSFont systemFontOfSize:NSFont.smallSystemFontSize];
+    hint.preferredMaxLayoutWidth = KYAPanelWidth - 2 * KYAPanelInset - 2 * KYAGroupInset;
+    self.formatHintLabel = hint;
 
-    Auto start = [NSButton buttonWithTitle:KYA_L10N_PANEL_ACTIVATE target:self action:@selector(start:)];
-    start.keyEquivalent = @"\r";
+    // The hint's bottom padding, inside the group
+    Auto hintPadding = [NSView new];
+    [hintPadding.heightAnchor constraintEqualToConstant:KYAGroupInset].active = YES;
 
-    Auto stack = [NSStackView stackViewWithViews:@[title, field, error, checkbox, start]];
+    Auto toggle = [self makeDisplaySleepSwitchWithAction:NULL];
+    self.displaySleepSwitch = toggle;
+
+    Auto group = [self makeGroupWithViews:@[
+        durationRow,
+        hint,
+        hintPadding,
+        [self makeGroupSeparator],
+        [self makeRowWithLabel:KYA_L10N_ALLOW_DISPLAY_SLEEP control:toggle],
+    ]];
+
+    Auto start = [self makeMainButtonWithTitle:KYA_L10N_PANEL_ACTIVATE action:@selector(start:)];
+
+    Auto stack = [NSStackView stackViewWithViews:@[group, start]];
     stack.orientation = NSUserInterfaceLayoutOrientationVertical;
     stack.alignment = NSLayoutAttributeLeading;
-    stack.spacing = 8.0f;
-    [field.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
-    [error.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
+    stack.spacing = 12.0f;
+    [group.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
     [start.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
     self.idleStack = stack;
     return stack;
@@ -88,28 +210,57 @@ static const CGFloat KYAPanelInset = 16.0f;
 - (NSStackView *)makeActiveStack
 {
     Auto status = [NSTextField wrappingLabelWithString:@""];
-    status.font = [NSFont boldSystemFontOfSize:NSFont.systemFontSize];
+    status.font = [NSFont systemFontOfSize:NSFont.systemFontSize weight:NSFontWeightSemibold];
+    status.preferredMaxLayoutWidth = KYAPanelWidth - 2 * KYAPanelInset - 2 * KYAGroupInset - 15.0f;
     self.statusLabel = status;
 
     Auto remaining = [NSTextField wrappingLabelWithString:@""];
     remaining.textColor = NSColor.secondaryLabelColor;
     remaining.font = [NSFont monospacedDigitSystemFontOfSize:NSFont.systemFontSize weight:NSFontWeightRegular];
+    remaining.preferredMaxLayoutWidth = status.preferredMaxLayoutWidth;
     self.remainingLabel = remaining;
 
-    Auto checkbox = [NSButton checkboxWithTitle:KYA_L10N_ALLOW_DISPLAY_SLEEP
-                                         target:self
-                                         action:@selector(activeDisplaySleepDidChange:)];
-    self.activeDisplaySleepCheckbox = checkbox;
+    Auto texts = [NSStackView stackViewWithViews:@[status, remaining]];
+    texts.orientation = NSUserInterfaceLayoutOrientationVertical;
+    texts.alignment = NSLayoutAttributeLeading;
+    texts.spacing = 2.0f;
+    [status.widthAnchor constraintEqualToAnchor:texts.widthAnchor].active = YES;
+    [remaining.widthAnchor constraintEqualToAnchor:texts.widthAnchor].active = YES;
 
-    Auto stop = [NSButton buttonWithTitle:KYA_L10N_PANEL_DEACTIVATE target:self action:@selector(stop:)];
-    stop.keyEquivalent = @"\r";
+    // The dot sits on the first line of the status text.
+    Auto dot = [KYAStatusDot new];
+    Auto statusRow = [NSView new];
+    dot.translatesAutoresizingMaskIntoConstraints = NO;
+    texts.translatesAutoresizingMaskIntoConstraints = NO;
+    [statusRow addSubview:dot];
+    [statusRow addSubview:texts];
+    [NSLayoutConstraint activateConstraints:@[
+        [dot.widthAnchor constraintEqualToConstant:8.0f],
+        [dot.heightAnchor constraintEqualToConstant:8.0f],
+        [dot.leadingAnchor constraintEqualToAnchor:statusRow.leadingAnchor],
+        [dot.topAnchor constraintEqualToAnchor:texts.topAnchor constant:5.0f],
+        [texts.leadingAnchor constraintEqualToAnchor:dot.trailingAnchor constant:7.0f],
+        [texts.trailingAnchor constraintEqualToAnchor:statusRow.trailingAnchor],
+        [texts.topAnchor constraintEqualToAnchor:statusRow.topAnchor constant:9.0f],
+        [texts.bottomAnchor constraintEqualToAnchor:statusRow.bottomAnchor constant:-9.0f],
+    ]];
 
-    Auto stack = [NSStackView stackViewWithViews:@[status, remaining, checkbox, stop]];
+    Auto toggle = [self makeDisplaySleepSwitchWithAction:@selector(activeDisplaySleepDidChange:)];
+    self.activeDisplaySleepSwitch = toggle;
+
+    Auto group = [self makeGroupWithViews:@[
+        statusRow,
+        [self makeGroupSeparator],
+        [self makeRowWithLabel:KYA_L10N_ALLOW_DISPLAY_SLEEP control:toggle],
+    ]];
+
+    Auto stop = [self makeMainButtonWithTitle:KYA_L10N_PANEL_DEACTIVATE action:@selector(stop:)];
+
+    Auto stack = [NSStackView stackViewWithViews:@[group, stop]];
     stack.orientation = NSUserInterfaceLayoutOrientationVertical;
     stack.alignment = NSLayoutAttributeLeading;
-    stack.spacing = 8.0f;
-    [status.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
-    [remaining.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
+    stack.spacing = 12.0f;
+    [group.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
     [stop.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
     self.activeStack = stack;
     return stack;
@@ -117,10 +268,19 @@ static const CGFloat KYAPanelInset = 16.0f;
 
 - (NSStackView *)makeFooter
 {
+    // Plain until the pointer is over them, like the buttons of a toolbar
     Auto settings = [NSButton buttonWithTitle:KYA_L10N_SETTINGS_ELLIPSIS target:self action:@selector(showSettings:)];
     settings.bezelStyle = NSBezelStyleAccessoryBarAction;
+    settings.showsBorderOnlyWhileMouseInside = YES;
+    // Sized and weighted to match the Quit title beside it
+    Auto gearConfiguration = [NSImageSymbolConfiguration configurationWithPointSize:15.0f weight:NSFontWeightMedium scale:NSImageSymbolScaleMedium];
+    settings.image = [[NSImage imageWithSystemSymbolName:@"gearshape" accessibilityDescription:KYA_L10N_SETTINGS_ELLIPSIS]
+                      imageWithSymbolConfiguration:gearConfiguration];
+    settings.imagePosition = NSImageOnly;
+    settings.toolTip = KYA_L10N_SETTINGS_ELLIPSIS;
     Auto quit = [NSButton buttonWithTitle:KYA_L10N_QUIT target:NSApp action:@selector(terminate:)];
     quit.bezelStyle = NSBezelStyleAccessoryBarAction;
+    quit.showsBorderOnlyWhileMouseInside = YES;
 
     Auto spacer = [NSView new];
     [spacer setContentHuggingPriority:NSLayoutPriorityDefaultLow - 1
@@ -178,9 +338,9 @@ static const CGFloat KYAPanelInset = 16.0f;
 
     Auto defaultDuration = controller.defaultActivationDuration ?: KYAActivationDuration.indefiniteActivationDuration;
     field.stringValue = defaultDuration.localizedTitle;
-    self.errorLabel.hidden = YES;
+    [self showFormatHintAsError:NO];
 
-    self.displaySleepCheckbox.state = NSUserDefaults.standardUserDefaults.kya_shouldAllowDisplaySleep
+    self.displaySleepSwitch.state = NSUserDefaults.standardUserDefaults.kya_shouldAllowDisplaySleep
         ? NSControlStateValueOn
         : NSControlStateValueOff;
 }
@@ -198,7 +358,7 @@ static const CGFloat KYAPanelInset = 16.0f;
     self.statusLabel.stringValue = allowDisplaySleep
         ? KYA_L10N_PANEL_ACTIVE_DISPLAY_MAY_SLEEP
         : KYA_L10N_PANEL_ACTIVE_DISPLAY_STAYS_ON;
-    self.activeDisplaySleepCheckbox.state = allowDisplaySleep ? NSControlStateValueOn : NSControlStateValueOff;
+    self.activeDisplaySleepSwitch.state = allowDisplaySleep ? NSControlStateValueOn : NSControlStateValueOff;
 
     Auto fireDate = [delegate fireDateForActivationPanel:self];
     self.remainingLabel.stringValue = fireDate != nil
@@ -216,6 +376,11 @@ static const CGFloat KYAPanelInset = 16.0f;
     {
         self.preferredContentSize = size;
     }
+}
+
+- (void)showFormatHintAsError:(BOOL)error
+{
+    self.formatHintLabel.textColor = error ? NSColor.systemRedColor : NSColor.secondaryLabelColor;
 }
 
 /// The duration in the field: a picked preset, or typed text read by the parser.
@@ -253,14 +418,13 @@ static const CGFloat KYAPanelInset = 16.0f;
     NSTimeInterval timeInterval = [self enteredTimeInterval];
     if(timeInterval == KYAActivationDurationParseFailed)
     {
-        self.errorLabel.hidden = NO;
-        [self fitPopoverToContent];
+        [self showFormatHintAsError:YES];
         NSBeep();
         return;
     }
-    self.errorLabel.hidden = YES;
+    [self showFormatHintAsError:NO];
 
-    BOOL allowDisplaySleep = self.displaySleepCheckbox.state == NSControlStateValueOn;
+    BOOL allowDisplaySleep = self.displaySleepSwitch.state == NSControlStateValueOn;
     [self.delegate activationPanel:self
         didRequestActivationWithTimeInterval:timeInterval
                            allowDisplaySleep:allowDisplaySleep];
@@ -268,9 +432,20 @@ static const CGFloat KYAPanelInset = 16.0f;
 
 - (void)activeDisplaySleepDidChange:(id)sender
 {
-    BOOL allowDisplaySleep = self.activeDisplaySleepCheckbox.state == NSControlStateValueOn;
+    BOOL allowDisplaySleep = self.activeDisplaySleepSwitch.state == NSControlStateValueOn;
     [self.delegate activationPanel:self didChangeAllowDisplaySleep:allowDisplaySleep];
     [self refresh];
+}
+
+// Editing the field again clears the red until the next attempt.
+- (void)controlTextDidChange:(NSNotification *)notification
+{
+    [self showFormatHintAsError:NO];
+}
+
+- (void)comboBoxSelectionDidChange:(NSNotification *)notification
+{
+    [self showFormatHintAsError:NO];
 }
 
 - (void)stop:(id)sender

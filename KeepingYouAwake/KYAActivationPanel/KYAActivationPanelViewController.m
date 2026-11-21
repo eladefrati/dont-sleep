@@ -70,7 +70,7 @@ static const CGFloat KYAPanelInset = 16.0f;
     Auto checkbox = [NSButton checkboxWithTitle:KYA_L10N_ALLOW_DISPLAY_SLEEP target:nil action:nil];
     self.displaySleepCheckbox = checkbox;
 
-    Auto start = [NSButton buttonWithTitle:KYA_L10N_PANEL_START target:self action:@selector(start:)];
+    Auto start = [NSButton buttonWithTitle:KYA_L10N_PANEL_ACTIVATE target:self action:@selector(start:)];
     start.keyEquivalent = @"\r";
 
     Auto stack = [NSStackView stackViewWithViews:@[title, field, error, checkbox, start]];
@@ -95,7 +95,7 @@ static const CGFloat KYAPanelInset = 16.0f;
     remaining.font = [NSFont monospacedDigitSystemFontOfSize:NSFont.systemFontSize weight:NSFontWeightRegular];
     self.remainingLabel = remaining;
 
-    Auto stop = [NSButton buttonWithTitle:KYA_L10N_PANEL_STOP target:self action:@selector(stop:)];
+    Auto stop = [NSButton buttonWithTitle:KYA_L10N_PANEL_DEACTIVATE target:self action:@selector(stop:)];
     stop.keyEquivalent = @"\r";
 
     Auto stack = [NSStackView stackViewWithViews:@[status, remaining, stop]];

@@ -34,8 +34,8 @@
 #define KYA_L10N_PANEL_KEEP_AWAKE_FOR NSLocalizedString(@"Keep awake for", @"Keep awake for")
 #define KYA_L10N_PANEL_DURATION_PLACEHOLDER NSLocalizedString(@"1h30, 90m or until 18:00", @"1h30, 90m or until 18:00")
 #define KYA_L10N_PANEL_DURATION_INVALID NSLocalizedString(@"Type a duration like 1h30 or 90m, or a time like until 18:00.", @"Type a duration like 1h30 or 90m, or a time like until 18:00.")
-#define KYA_L10N_PANEL_START NSLocalizedString(@"Start", @"Start")
-#define KYA_L10N_PANEL_STOP NSLocalizedString(@"Stop", @"Stop")
+#define KYA_L10N_PANEL_ACTIVATE NSLocalizedString(@"Activate", @"Activate")
+#define KYA_L10N_PANEL_DEACTIVATE NSLocalizedString(@"Deactivate", @"Deactivate")
 #define KYA_L10N_PANEL_ACTIVE_DISPLAY_STAYS_ON NSLocalizedString(@"Preventing sleep, display stays on", @"Preventing sleep, display stays on")
 #define KYA_L10N_PANEL_ACTIVE_DISPLAY_MAY_SLEEP NSLocalizedString(@"Preventing sleep, display may sleep", @"Preventing sleep, display may sleep")
 

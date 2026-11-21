@@ -470,6 +470,12 @@
     });
 }
 
+- (void)activationPanel:(KYAActivationPanelViewController *)panel
+    didChangeAllowDisplaySleep:(BOOL)allowDisplaySleep
+{
+    [self.sleepWakeTimer changeAllowsDisplaySleep:allowDisplaySleep];
+}
+
 - (void)activationPanelDidRequestDeactivation:(KYAActivationPanelViewController *)panel
 {
     [self.statusItemController closePanel];

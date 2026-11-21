@@ -83,6 +83,28 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
     [self spawnCaffeinateTaskForTimeInterval:timeInterval allowDisplaySleep:allowDisplaySleep];
 }
 
+- (void)changeAllowsDisplaySleep:(BOOL)allowDisplaySleep
+{
+    if(![self isScheduled] || allowDisplaySleep == self.allowsDisplaySleep) { return; }
+
+    os_log(self.log, "%{public}@ will change display sleep to %{public}@.", self, @(allowDisplaySleep));
+
+    // caffeinate's flags are fixed at launch, so a replacement task takes over for the time
+    // that is left. It starts before the old one ends, so sleep is never left unprevented,
+    // and the old task's termination handler is removed so its exit does not deactivate.
+    NSTimeInterval remaining = KYASleepWakeTimeIntervalIndefinite;
+    if(self.fireDate != nil)
+    {
+        remaining = MAX(ceil(self.fireDate.timeIntervalSinceNow), 1.0);
+    }
+
+    Auto oldTask = self.caffeinateTask;
+    oldTask.terminationHandler = nil;
+    self.allowsDisplaySleep = allowDisplaySleep;
+    [self spawnCaffeinateTaskForTimeInterval:remaining allowDisplaySleep:allowDisplaySleep];
+    [oldTask terminate];
+}
+
 - (void)invalidate
 {
     self.fireDate = nil;

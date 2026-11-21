@@ -24,6 +24,7 @@ static const CGFloat KYAPanelInset = 16.0f;
 @property (nonatomic) NSStackView *activeStack;
 @property (nonatomic) NSTextField *statusLabel;
 @property (nonatomic) NSTextField *remainingLabel;
+@property (nonatomic) NSButton *activeDisplaySleepCheckbox;
 // Durations offered in the field, in the order of its items
 @property (nonatomic, copy) NSArray<KYAActivationDuration *> *durations;
 @property (nonatomic, nullable) NSTimer *refreshTimer;
@@ -95,10 +96,15 @@ static const CGFloat KYAPanelInset = 16.0f;
     remaining.font = [NSFont monospacedDigitSystemFontOfSize:NSFont.systemFontSize weight:NSFontWeightRegular];
     self.remainingLabel = remaining;
 
+    Auto checkbox = [NSButton checkboxWithTitle:KYA_L10N_ALLOW_DISPLAY_SLEEP
+                                         target:self
+                                         action:@selector(activeDisplaySleepDidChange:)];
+    self.activeDisplaySleepCheckbox = checkbox;
+
     Auto stop = [NSButton buttonWithTitle:KYA_L10N_PANEL_DEACTIVATE target:self action:@selector(stop:)];
     stop.keyEquivalent = @"\r";
 
-    Auto stack = [NSStackView stackViewWithViews:@[status, remaining, stop]];
+    Auto stack = [NSStackView stackViewWithViews:@[status, remaining, checkbox, stop]];
     stack.orientation = NSUserInterfaceLayoutOrientationVertical;
     stack.alignment = NSLayoutAttributeLeading;
     stack.spacing = 8.0f;
@@ -191,6 +197,7 @@ static const CGFloat KYAPanelInset = 16.0f;
     self.statusLabel.stringValue = allowDisplaySleep
         ? KYA_L10N_PANEL_ACTIVE_DISPLAY_MAY_SLEEP
         : KYA_L10N_PANEL_ACTIVE_DISPLAY_STAYS_ON;
+    self.activeDisplaySleepCheckbox.state = allowDisplaySleep ? NSControlStateValueOn : NSControlStateValueOff;
 
     Auto fireDate = [delegate fireDateForActivationPanel:self];
     self.remainingLabel.stringValue = fireDate != nil
@@ -243,6 +250,13 @@ static const CGFloat KYAPanelInset = 16.0f;
     [self.delegate activationPanel:self
         didRequestActivationWithTimeInterval:timeInterval
                            allowDisplaySleep:allowDisplaySleep];
+}
+
+- (void)activeDisplaySleepDidChange:(id)sender
+{
+    BOOL allowDisplaySleep = self.activeDisplaySleepCheckbox.state == NSControlStateValueOn;
+    [self.delegate activationPanel:self didChangeAllowDisplaySleep:allowDisplaySleep];
+    [self refresh];
 }
 
 - (void)stop:(id)sender

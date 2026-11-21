@@ -10,7 +10,8 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol KYAActivationPanelViewControllerDelegate;
 
 /// The panel shown from the menu bar icon: pick or type a duration, choose whether the
-/// display may sleep, and activate; while active, see the time left and deactivate.
+/// display may sleep, and activate; while active, see the time left, change whether the
+/// display may sleep, and deactivate.
 @interface KYAActivationPanelViewController : NSViewController
 
 @property (weak, nonatomic, nullable) id<KYAActivationPanelViewControllerDelegate> delegate;
@@ -31,6 +32,10 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)activationPanel:(KYAActivationPanelViewController *)panel
     didRequestActivationWithTimeInterval:(NSTimeInterval)timeInterval
                        allowDisplaySleep:(BOOL)allowDisplaySleep;
+
+/// The display setting was changed while an activation is running.
+- (void)activationPanel:(KYAActivationPanelViewController *)panel
+    didChangeAllowDisplaySleep:(BOOL)allowDisplaySleep;
 
 - (void)activationPanelDidRequestDeactivation:(KYAActivationPanelViewController *)panel;
 

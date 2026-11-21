@@ -59,6 +59,11 @@ typedef void (^KYASleepWakeTimerCompletionBlock)(BOOL cancelled);
                allowDisplaySleep:(BOOL)allowDisplaySleep
                       completion:(nullable KYASleepWakeTimerCompletionBlock)completion;
 
+/// Changes whether the display may sleep during the running activation, keeping its
+/// fire date. Does nothing when no activation is running or the setting is unchanged.
+/// @param allowDisplaySleep YES keeps only the system awake, NO also keeps the display on
+- (void)changeAllowsDisplaySleep:(BOOL)allowDisplaySleep;
+
 /// Invalidates the timer, cancels the Caffeinate Task and resets
 /// the fireDate to nil.
 - (void)invalidate;

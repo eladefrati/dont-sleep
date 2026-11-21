@@ -43,7 +43,10 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 
 - (void)dealloc
 {
-    [self invalidate];
+    // Only end the task: invalidate would call back into this timer while it is being
+    // freed (a weak reference to self and blocks that capture it), which aborts the process.
+    _caffeinateTask.terminationHandler = nil;
+    [_caffeinateTask terminate];
 }
 
 #pragma mark - Scheduling

@@ -54,10 +54,6 @@ KYA_GENERATE_BOOL_PROPERTY(isMenuBarIconHighlightDisabled,
                            menuBarIconHighlightDisabled,
                            MenuBarIconHighlightDisabled);
 
-KYA_GENERATE_BOOL_PROPERTY(isQuitOnTimerExpirationEnabled,
-                           quitOnTimerExpirationEnabled,
-                           IsQuitOnTimerExpirationEnabled);
-
 KYA_GENERATE_BOOL_PROPERTY(isActivateOnExternalDisplayConnectedEnabled,
                            activateOnExternalDisplayConnectedEnabled,
                            ActivateOnExternalDisplayConnectedEnabled);

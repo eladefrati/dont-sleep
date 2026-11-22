@@ -128,9 +128,8 @@
     }
 
     // A new activation takes over from a countdown to sleep that is still running.
-    [self.sleepCountdown abandon];
+    [self.sleepCountdown cancel];
 
-    Auto defaults = NSUserDefaults.standardUserDefaults;
     self.sleepsWhenTimeIsUp = sleepWhenTimeIsUp;
 
     AutoWeak weakSelf = self;
@@ -139,19 +138,10 @@
         Auto notification = [[KYAActivationUserNotification alloc] initWithFireDate:nil activating:NO];
         [KYAUserNotificationCenter.sharedCenter postNotification:notification];
 
-        // Quit on timer expiration
-        BOOL quit = cancelled == NO && [defaults kya_isQuitOnTimerExpirationEnabled];
-
         Auto strongSelf = weakSelf;
         if(strongSelf.sleepsWhenTimeIsUp && strongSelf.sleepWakeTimer.ranOut)
         {
-            [strongSelf sleepWhenTimeIsUpThenQuit:quit];
-            return;
-        }
-
-        if(quit)
-        {
-            [NSApplication.sharedApplication terminate:nil];
+            [strongSelf sleepWhenTimeIsUp];
         }
     };
     [self.sleepWakeTimer scheduleWithTimeInterval:timeInterval
@@ -174,9 +164,9 @@
     }
 }
 
-/// Counts down to sleep after time is up, then quits if the app quits on timer expiration.
-/// Without visible notifications there is no Cancel to offer, so the Mac is not put to sleep.
-- (void)sleepWhenTimeIsUpThenQuit:(BOOL)quit
+/// Counts down to sleep after time is up. Without visible notifications there is no Cancel to
+/// offer, so the Mac is not put to sleep.
+- (void)sleepWhenTimeIsUp
 {
     AutoWeak weakSelf = self;
     [KYAUserNotificationCenter.sharedCenter getAlertsVisibleWithCompletion:^(BOOL visible) {
@@ -184,18 +174,7 @@
         // An activation started meanwhile keeps the Mac awake.
         if(visible && ![strongSelf.sleepWakeTimer isScheduled])
         {
-            [strongSelf.sleepCountdown startWithCompletion:^{
-                if(quit)
-                {
-                    [NSApplication.sharedApplication terminate:nil];
-                }
-            }];
-            return;
-        }
-
-        if(quit)
-        {
-            [NSApplication.sharedApplication terminate:nil];
+            [strongSelf.sleepCountdown start];
         }
     }];
 }

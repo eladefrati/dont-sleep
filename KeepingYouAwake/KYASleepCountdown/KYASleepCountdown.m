@@ -17,7 +17,6 @@ static NSString * const KYASleepCountdownCancelActionIdentifier = @"KYASleepCoun
 
 @interface KYASleepCountdown ()
 @property (nonatomic, nullable) NSTimer *timer;
-@property (nonatomic, copy, nullable) dispatch_block_t completion;
 @property (nonatomic) os_log_t log;
 @end
 
@@ -72,12 +71,11 @@ static NSString * const KYASleepCountdownCancelActionIdentifier = @"KYASleepCoun
     return self.timer.fireDate;
 }
 
-- (void)startWithCompletion:(nullable dispatch_block_t)completion
+- (void)start
 {
     if([self isRunning]) { return; }
 
     os_log(self.log, "Sleeping in %{public}@ seconds unless cancelled.", @(KYASleepCountdownDuration));
-    self.completion = completion;
 
     Auto notification = [KYAUserNotification new];
     notification.identifier = KYASleepCountdownNotificationIdentifier;
@@ -88,21 +86,15 @@ static NSString * const KYASleepCountdownCancelActionIdentifier = @"KYASleepCoun
 
     AutoWeak weakSelf = self;
     self.timer = [NSTimer scheduledTimerWithTimeInterval:KYASleepCountdownDuration repeats:NO block:^(NSTimer *timer) {
-        [weakSelf endWithSleep:YES];
+        [weakSelf sleepNow];
     }];
 }
 
 - (void)cancel
 {
-    [self endWithSleep:NO];
-}
-
-- (void)abandon
-{
     if(![self isRunning]) { return; }
 
-    os_log(self.log, "Countdown abandoned.");
-    self.completion = nil;
+    os_log(self.log, "Countdown cancelled.");
     [self stop];
 }
 
@@ -116,30 +108,10 @@ static NSString * const KYASleepCountdownCancelActionIdentifier = @"KYASleepCoun
     [KYAUserNotificationCenter.sharedCenter removeNotificationWithIdentifier:KYASleepCountdownNotificationIdentifier];
 }
 
-- (void)endWithSleep:(BOOL)sleep
-{
-    if(![self isRunning]) { return; }
-
-    [self stop];
-    if(sleep)
-    {
-        [self sleepNow];
-    }
-    else
-    {
-        os_log(self.log, "Countdown cancelled.");
-    }
-
-    Auto completion = self.completion;
-    self.completion = nil;
-    if(completion != nil)
-    {
-        completion();
-    }
-}
-
 - (void)sleepNow
 {
+    [self stop];
+
     io_connect_t port = IOPMFindPowerManagement(kIOMainPortDefault);
     if(port == MACH_PORT_NULL)
     {
@@ -164,12 +136,12 @@ static NSString * const KYASleepCountdownCancelActionIdentifier = @"KYASleepCoun
 {
     if(![self isRunning]) { return; }
     os_log(self.log, "The Mac is going to sleep before the countdown ended.");
-    [self endWithSleep:NO];
+    [self cancel];
 }
 
 - (void)applicationWillTerminate:(NSNotification *)notification
 {
-    [self abandon];
+    [self cancel];
 }
 
 @end

@@ -56,7 +56,6 @@
 
 #pragma mark - Settings
 
-#define KYA_L10N_QUIT_ON_TIMER_EXPIRATION NSLocalizedString(@"Quit when activation duration is over", @"Quit when activation duration is over")
 #define KYA_L10N_ALLOW_DISPLAY_SLEEP NSLocalizedString(@"Allow the display to sleep", @"Allow the display to sleep")
 #define KYA_L10N_SLEEP_WHEN_TIME_IS_UP NSLocalizedString(@"Put the Mac to sleep when time is up", @"Put the Mac to sleep when time is up")
 #define KYA_L10N_SLEEP_NOTIFICATIONS_OFF NSLocalizedString(@"Notifications are off, so the Mac won't be put to sleep.", @"Notifications are off, so the Mac won't be put to sleep.")

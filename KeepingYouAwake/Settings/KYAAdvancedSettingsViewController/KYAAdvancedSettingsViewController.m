@@ -89,7 +89,6 @@
 {
     Auto settings = [NSMutableArray<KYAUserDefaultsSetting *> new];
     
-    [settings addObject:[[KYAUserDefaultsSetting alloc] initWithTitle:KYA_L10N_QUIT_ON_TIMER_EXPIRATION key:KYAUserDefaultsKeyIsQuitOnTimerExpirationEnabled]];
     [settings addObject:[[KYAUserDefaultsSetting alloc] initWithTitle:KYA_L10N_ALLOW_DISPLAY_SLEEP key:KYAUserDefaultsKeyAllowDisplaySleep]];
     Auto sleepWhenTimeIsUp = [[KYAUserDefaultsSetting alloc] initWithTitle:KYA_L10N_SLEEP_WHEN_TIME_IS_UP key:KYAUserDefaultsKeySleepWhenTimeIsUp];
     // Without notifications the setting cannot take effect, so its checkbox is greyed out.

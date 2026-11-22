@@ -10,8 +10,8 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol KYAActivationPanelViewControllerDelegate;
 
 /// The panel shown from the menu bar icon: pick or type a duration, choose whether the
-/// display may sleep, and activate; while active, see the time left, change whether the
-/// display may sleep, and deactivate.
+/// display may sleep and whether the Mac sleeps when time is up, and activate; while active,
+/// see the time left, change either choice, and deactivate.
 @interface KYAActivationPanelViewController : NSViewController
 
 @property (weak, nonatomic, nullable) id<KYAActivationPanelViewControllerDelegate> delegate;
@@ -29,13 +29,21 @@ NS_ASSUME_NONNULL_BEGIN
 /// Whether the running activation lets the display sleep.
 - (BOOL)allowsDisplaySleepForActivationPanel:(KYAActivationPanelViewController *)panel;
 
+/// Whether the running activation puts the Mac to sleep when its time is up.
+- (BOOL)sleepsWhenTimeIsUpForActivationPanel:(KYAActivationPanelViewController *)panel;
+
 - (void)activationPanel:(KYAActivationPanelViewController *)panel
     didRequestActivationWithTimeInterval:(NSTimeInterval)timeInterval
-                       allowDisplaySleep:(BOOL)allowDisplaySleep;
+                       allowDisplaySleep:(BOOL)allowDisplaySleep
+                       sleepWhenTimeIsUp:(BOOL)sleepWhenTimeIsUp;
 
 /// The display setting was changed while an activation is running.
 - (void)activationPanel:(KYAActivationPanelViewController *)panel
     didChangeAllowDisplaySleep:(BOOL)allowDisplaySleep;
+
+/// The sleep-when-time-is-up setting was changed while an activation is running.
+- (void)activationPanel:(KYAActivationPanelViewController *)panel
+    didChangeSleepWhenTimeIsUp:(BOOL)sleepWhenTimeIsUp;
 
 - (void)activationPanelDidRequestDeactivation:(KYAActivationPanelViewController *)panel;
 

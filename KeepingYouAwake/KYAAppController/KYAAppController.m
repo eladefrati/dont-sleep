@@ -13,6 +13,7 @@
 #import "KYAActivationPanelViewController.h"
 #import <KYAActivationDurations/KYAActivationDurations.h>
 #import "KYAActivationUserNotification.h"
+#import "KYASleepCountdown.h"
 
 // Deprecated!
 #define KYA_MINUTES(m) (m * 60.0f)
@@ -21,9 +22,14 @@
 @interface KYAAppController () <KYAStatusItemControllerDataSource, KYAStatusItemControllerDelegate, KYAActivationPanelViewControllerDelegate, KYASleepWakeTimerDelegate>
 @property (nonatomic, readwrite) KYASleepWakeTimer *sleepWakeTimer;
 @property (nonatomic, readwrite) KYAStatusItemController *statusItemController;
+@property (nonatomic) KYASleepCountdown *sleepCountdown;
+
+/// Whether the running activation puts the Mac to sleep when its time is up.
+@property (nonatomic) BOOL sleepsWhenTimeIsUp;
 
 @property (nonatomic) NSTimeInterval workspaceScheduledTimeInterval;
 @property (nonatomic) BOOL workspaceScheduledAllowsDisplaySleep;
+@property (nonatomic) BOOL workspaceScheduledSleepsWhenTimeIsUp;
 
 // Battery Status
 @property (nonatomic, direct, getter=isBatteryOverrideEnabled) BOOL batteryOverrideEnabled;
@@ -39,6 +45,7 @@
     if(self)
     {
         [self configureStatusItemController];
+        self.sleepCountdown = [KYASleepCountdown new];
         [self configureSleepWakeTimer];
         [self configureEventHandler];
         [self configureUserNotificationCenter];
@@ -104,11 +111,15 @@
 
 - (void)activateTimerWithTimeInterval:(NSTimeInterval)timeInterval
 {
-    BOOL allowDisplaySleep = NSUserDefaults.standardUserDefaults.kya_shouldAllowDisplaySleep;
-    [self activateTimerWithTimeInterval:timeInterval allowDisplaySleep:allowDisplaySleep];
+    Auto defaults = NSUserDefaults.standardUserDefaults;
+    [self activateTimerWithTimeInterval:timeInterval
+                      allowDisplaySleep:defaults.kya_shouldAllowDisplaySleep
+                      sleepWhenTimeIsUp:defaults.kya_shouldSleepWhenTimeIsUp];
 }
 
-- (void)activateTimerWithTimeInterval:(NSTimeInterval)timeInterval allowDisplaySleep:(BOOL)allowDisplaySleep
+- (void)activateTimerWithTimeInterval:(NSTimeInterval)timeInterval
+                    allowDisplaySleep:(BOOL)allowDisplaySleep
+                    sleepWhenTimeIsUp:(BOOL)sleepWhenTimeIsUp
 {
     // Do not allow negative time intervals
     if(timeInterval < 0)
@@ -116,15 +127,29 @@
         return;
     }
 
+    // A new activation takes over from a countdown to sleep that is still running.
+    [self.sleepCountdown cancel];
+
     Auto defaults = NSUserDefaults.standardUserDefaults;
-    
+    self.sleepsWhenTimeIsUp = sleepWhenTimeIsUp;
+
+    AutoWeak weakSelf = self;
     Auto timerCompletion = ^(BOOL cancelled) {
         // Post deactivation notification
         Auto notification = [[KYAActivationUserNotification alloc] initWithFireDate:nil activating:NO];
         [KYAUserNotificationCenter.sharedCenter postNotification:notification];
 
         // Quit on timer expiration
-        if(cancelled == NO && [defaults kya_isQuitOnTimerExpirationEnabled])
+        BOOL quit = cancelled == NO && [defaults kya_isQuitOnTimerExpirationEnabled];
+
+        Auto strongSelf = weakSelf;
+        if(strongSelf.sleepsWhenTimeIsUp && strongSelf.sleepWakeTimer.ranOut)
+        {
+            [strongSelf sleepWhenTimeIsUpThenQuit:quit];
+            return;
+        }
+
+        if(quit)
         {
             [NSApplication.sharedApplication terminate:nil];
         }
@@ -147,6 +172,32 @@
     {
         [self.sleepWakeTimer invalidate];
     }
+}
+
+/// Counts down to sleep after time is up, then quits if the app quits on timer expiration.
+/// Without visible notifications there is no Cancel to offer, so the Mac is not put to sleep.
+- (void)sleepWhenTimeIsUpThenQuit:(BOOL)quit
+{
+    AutoWeak weakSelf = self;
+    [KYAUserNotificationCenter.sharedCenter getAlertsVisibleWithCompletion:^(BOOL visible) {
+        Auto strongSelf = weakSelf;
+        // An activation started meanwhile keeps the Mac awake.
+        if(visible && ![strongSelf.sleepWakeTimer isScheduled])
+        {
+            [strongSelf.sleepCountdown startWithCompletion:^{
+                if(quit)
+                {
+                    [NSApplication.sharedApplication terminate:nil];
+                }
+            }];
+            return;
+        }
+
+        if(quit)
+        {
+            [NSApplication.sharedApplication terminate:nil];
+        }
+    }];
 }
 
 #pragma mark - Default Time Interval
@@ -300,7 +351,8 @@
     if([defaults kya_isDeactivateOnUserSwitchEnabled] && self.workspaceScheduledTimeInterval >= 0)
     {
         [self activateTimerWithTimeInterval:self.workspaceScheduledTimeInterval
-                          allowDisplaySleep:self.workspaceScheduledAllowsDisplaySleep];
+                          allowDisplaySleep:self.workspaceScheduledAllowsDisplaySleep
+                          sleepWhenTimeIsUp:self.workspaceScheduledSleepsWhenTimeIsUp];
         self.workspaceScheduledTimeInterval = -1;
     }
 }
@@ -312,6 +364,7 @@
     {
         self.workspaceScheduledTimeInterval = self.sleepWakeTimer.scheduledTimeInterval;
         self.workspaceScheduledAllowsDisplaySleep = self.sleepWakeTimer.allowsDisplaySleep;
+        self.workspaceScheduledSleepsWhenTimeIsUp = self.sleepsWhenTimeIsUp;
         [self terminateTimer];
     }
 }
@@ -457,17 +510,31 @@
     return self.sleepWakeTimer.allowsDisplaySleep;
 }
 
+- (BOOL)sleepsWhenTimeIsUpForActivationPanel:(KYAActivationPanelViewController *)panel
+{
+    return self.sleepsWhenTimeIsUp;
+}
+
 - (void)activationPanel:(KYAActivationPanelViewController *)panel
     didRequestActivationWithTimeInterval:(NSTimeInterval)timeInterval
                        allowDisplaySleep:(BOOL)allowDisplaySleep
+                       sleepWhenTimeIsUp:(BOOL)sleepWhenTimeIsUp
 {
     [self.statusItemController closePanel];
     [self terminateTimer];
 
     AutoWeak weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        [weakSelf activateTimerWithTimeInterval:timeInterval allowDisplaySleep:allowDisplaySleep];
+        [weakSelf activateTimerWithTimeInterval:timeInterval
+                              allowDisplaySleep:allowDisplaySleep
+                              sleepWhenTimeIsUp:sleepWhenTimeIsUp];
     });
+}
+
+- (void)activationPanel:(KYAActivationPanelViewController *)panel
+    didChangeSleepWhenTimeIsUp:(BOOL)sleepWhenTimeIsUp
+{
+    self.sleepsWhenTimeIsUp = sleepWhenTimeIsUp;
 }
 
 - (void)activationPanel:(KYAActivationPanelViewController *)panel

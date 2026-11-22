@@ -42,11 +42,15 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
 @property (nonatomic) NSComboBox *durationField;
 @property (nonatomic) NSTextField *formatHintLabel;
 @property (nonatomic) NSSwitch *displaySleepSwitch;
+@property (nonatomic) NSSwitch *sleepWhenTimeIsUpSwitch;
+@property (nonatomic) NSTextField *sleepWhenTimeIsUpLabel;
 // Active state
 @property (nonatomic) NSStackView *activeStack;
 @property (nonatomic) NSTextField *statusLabel;
 @property (nonatomic) NSTextField *remainingLabel;
 @property (nonatomic) NSSwitch *activeDisplaySleepSwitch;
+@property (nonatomic) NSSwitch *activeSleepWhenTimeIsUpSwitch;
+@property (nonatomic) NSTextField *activeSleepWhenTimeIsUpLabel;
 // Durations offered in the field, in the order of its items
 @property (nonatomic, copy) NSArray<KYAActivationDuration *> *durations;
 @property (nonatomic, nullable) NSTimer *refreshTimer;
@@ -129,6 +133,30 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     return row;
 }
 
+/// A row like makeRowWithLabel:control:, for a label that may take two lines.
+- (NSStackView *)makeRowWithWrappingLabel:(NSTextField *)title control:(NSView *)control
+{
+    Auto row = [self makeRowWithLabel:@"" control:control];
+    [row removeView:row.arrangedSubviews.firstObject];
+    [row insertArrangedSubview:title atIndex:0];
+    row.edgeInsets = NSEdgeInsetsMake(6.0f, 0.0f, 6.0f, 0.0f);
+    return row;
+}
+
+- (NSTextField *)makeSleepWhenTimeIsUpLabel
+{
+    Auto title = [NSTextField wrappingLabelWithString:KYA_L10N_SLEEP_WHEN_TIME_IS_UP];
+    title.preferredMaxLayoutWidth = 160.0f;
+    return title;
+}
+
+/// Greys out a switch row whose setting cannot take effect.
+- (void)setSwitch:(NSSwitch *)toggle label:(NSTextField *)label enabled:(BOOL)enabled
+{
+    toggle.enabled = enabled;
+    label.textColor = enabled ? NSColor.labelColor : NSColor.disabledControlTextColor;
+}
+
 - (NSBox *)makeGroupSeparator
 {
     Auto separator = [NSBox new];
@@ -187,12 +215,18 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     Auto toggle = [self makeDisplaySleepSwitchWithAction:NULL];
     self.displaySleepSwitch = toggle;
 
+    Auto sleepToggle = [self makeDisplaySleepSwitchWithAction:NULL];
+    self.sleepWhenTimeIsUpSwitch = sleepToggle;
+    self.sleepWhenTimeIsUpLabel = [self makeSleepWhenTimeIsUpLabel];
+
     Auto group = [self makeGroupWithViews:@[
         durationRow,
         hint,
         hintPadding,
         [self makeGroupSeparator],
         [self makeRowWithLabel:KYA_L10N_ALLOW_DISPLAY_SLEEP control:toggle],
+        [self makeGroupSeparator],
+        [self makeRowWithWrappingLabel:self.sleepWhenTimeIsUpLabel control:sleepToggle],
     ]];
 
     Auto start = [self makeMainButtonWithTitle:KYA_L10N_PANEL_ACTIVATE action:@selector(start:)];
@@ -248,10 +282,16 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     Auto toggle = [self makeDisplaySleepSwitchWithAction:@selector(activeDisplaySleepDidChange:)];
     self.activeDisplaySleepSwitch = toggle;
 
+    Auto sleepToggle = [self makeDisplaySleepSwitchWithAction:@selector(activeSleepWhenTimeIsUpDidChange:)];
+    self.activeSleepWhenTimeIsUpSwitch = sleepToggle;
+    self.activeSleepWhenTimeIsUpLabel = [self makeSleepWhenTimeIsUpLabel];
+
     Auto group = [self makeGroupWithViews:@[
         statusRow,
         [self makeGroupSeparator],
         [self makeRowWithLabel:KYA_L10N_ALLOW_DISPLAY_SLEEP control:toggle],
+        [self makeGroupSeparator],
+        [self makeRowWithWrappingLabel:self.activeSleepWhenTimeIsUpLabel control:sleepToggle],
     ]];
 
     Auto stop = [self makeMainButtonWithTitle:KYA_L10N_PANEL_DEACTIVATE action:@selector(stop:)];
@@ -343,6 +383,17 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     self.displaySleepSwitch.state = NSUserDefaults.standardUserDefaults.kya_shouldAllowDisplaySleep
         ? NSControlStateValueOn
         : NSControlStateValueOff;
+    self.sleepWhenTimeIsUpSwitch.state = NSUserDefaults.standardUserDefaults.kya_shouldSleepWhenTimeIsUp
+        ? NSControlStateValueOn
+        : NSControlStateValueOff;
+    [self updateSleepWhenTimeIsUpAvailability];
+}
+
+/// An indefinite or unreadable duration has no time to be up, so the switch is greyed out.
+- (void)updateSleepWhenTimeIsUpAvailability
+{
+    BOOL timed = [self enteredTimeInterval] > 0;
+    [self setSwitch:self.sleepWhenTimeIsUpSwitch label:self.sleepWhenTimeIsUpLabel enabled:timed];
 }
 
 - (void)refresh
@@ -364,6 +415,12 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     self.remainingLabel.stringValue = fireDate != nil
         ? fireDate.kya_localizedRemainingTime
         : KYA_L10N_INDEFINITELY;
+
+    BOOL sleepsWhenTimeIsUp = [delegate sleepsWhenTimeIsUpForActivationPanel:self];
+    self.activeSleepWhenTimeIsUpSwitch.state = sleepsWhenTimeIsUp ? NSControlStateValueOn : NSControlStateValueOff;
+    [self setSwitch:self.activeSleepWhenTimeIsUpSwitch
+              label:self.activeSleepWhenTimeIsUpLabel
+            enabled:fireDate != nil];
 }
 
 /// The popover takes its size from the view before either state is hidden, so it would keep
@@ -425,9 +482,11 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     [self showFormatHintAsError:NO];
 
     BOOL allowDisplaySleep = self.displaySleepSwitch.state == NSControlStateValueOn;
+    BOOL sleepWhenTimeIsUp = self.sleepWhenTimeIsUpSwitch.state == NSControlStateValueOn;
     [self.delegate activationPanel:self
         didRequestActivationWithTimeInterval:timeInterval
-                           allowDisplaySleep:allowDisplaySleep];
+                           allowDisplaySleep:allowDisplaySleep
+                           sleepWhenTimeIsUp:sleepWhenTimeIsUp];
 }
 
 - (void)activeDisplaySleepDidChange:(id)sender
@@ -437,15 +496,28 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     [self refresh];
 }
 
+- (void)activeSleepWhenTimeIsUpDidChange:(id)sender
+{
+    BOOL sleepWhenTimeIsUp = self.activeSleepWhenTimeIsUpSwitch.state == NSControlStateValueOn;
+    [self.delegate activationPanel:self didChangeSleepWhenTimeIsUp:sleepWhenTimeIsUp];
+    [self refresh];
+}
+
 // Editing the field again clears the red until the next attempt.
 - (void)controlTextDidChange:(NSNotification *)notification
 {
     [self showFormatHintAsError:NO];
+    [self updateSleepWhenTimeIsUpAvailability];
 }
 
 - (void)comboBoxSelectionDidChange:(NSNotification *)notification
 {
     [self showFormatHintAsError:NO];
+    // The field shows the picked item only after this notification.
+    AutoWeak weakSelf = self;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [weakSelf updateSleepWhenTimeIsUpAvailability];
+    });
 }
 
 - (void)stop:(id)sender

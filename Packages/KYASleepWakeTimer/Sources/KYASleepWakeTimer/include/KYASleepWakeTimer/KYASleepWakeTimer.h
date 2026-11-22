@@ -34,6 +34,10 @@ typedef void (^KYASleepWakeTimerCompletionBlock)(BOOL cancelled);
 /// Whether the current or last scheduled run lets the display sleep.
 @property (nonatomic, readonly) BOOL allowsDisplaySleep;
 
+/// Whether the last run ended because its time ran out, rather than being invalidated, being
+/// indefinite, or its caffeinate task being killed. Set before the completion block runs.
+@property (nonatomic, readonly) BOOL ranOut;
+
 /// Returns YES if a task is scheduled and running.
 @property (readonly, nonatomic, getter=isScheduled) BOOL scheduled;
 

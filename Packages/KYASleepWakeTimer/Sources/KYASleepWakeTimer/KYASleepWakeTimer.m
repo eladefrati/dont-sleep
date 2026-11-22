@@ -15,6 +15,7 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 @property (copy, nonatomic, readwrite) NSDate *fireDate;
 @property (nonatomic, readwrite) NSTimeInterval scheduledTimeInterval;
 @property (nonatomic, readwrite) BOOL allowsDisplaySleep;
+@property (nonatomic, readwrite) BOOL ranOut;
 @property (nonatomic) NSTask *caffeinateTask;
 @property (nonatomic) os_log_t log;
 @end
@@ -73,6 +74,7 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
     {
         self.completionBlock = completion;
     }
+    self.ranOut = NO;
 
     // Set the fireDate
     self.scheduledTimeInterval = timeInterval;
@@ -154,9 +156,19 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
     // Termination Handler
     AutoWeak weakSelf = self;
     self.caffeinateTask.terminationHandler = ^(NSTask *task) {
-        [weakSelf terminateWithForce:NO];
+        [weakSelf caffeinateTaskDidExit:task];
     };
     [self didChangeValueForKey:@"scheduled"];
+}
+
+/// caffeinate exits by itself only when its time is up or when this app is gone (-w), so a
+/// normal exit of a timed run means its time ran out; a signal means it was killed. Its timer
+/// counts only time the Mac is awake, so a run the Mac slept through ends later than its fire
+/// date, and still ran out.
+- (void)caffeinateTaskDidExit:(NSTask *)task
+{
+    self.ranOut = self.fireDate != nil && task.terminationReason == NSTaskTerminationReasonExit;
+    [self terminateWithForce:NO];
 }
 
 - (void)terminateCaffeinateTask

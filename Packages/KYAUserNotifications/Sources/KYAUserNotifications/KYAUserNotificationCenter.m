@@ -9,8 +9,9 @@
 #import <UserNotifications/UserNotifications.h>
 #import <KYACommon/KYACommon.h>
 
-@interface KYAUserNotificationCenter ()
+@interface KYAUserNotificationCenter () <UNUserNotificationCenterDelegate>
 @property (nonatomic) UNUserNotificationCenter *center;
+@property (nonatomic) NSMutableDictionary<NSString *, UNNotificationCategory *> *categories;
 @property (nonatomic) os_log_t log;
 @end
 
@@ -42,7 +43,9 @@
     if(self)
     {
         self.center = center;
+        self.categories = [NSMutableDictionary new];
         self.log = KYALogCreateWithCategory("UserNotifications");
+        center.delegate = self;
     }
     return self;
 }
@@ -114,11 +117,89 @@
     }];
 }
 
+- (void)getAlertsVisibleWithCompletion:(void(^)(BOOL visible))completion
+{
+    NSParameterAssert(completion);
+
+    [self.center getNotificationSettingsWithCompletionHandler:^(UNNotificationSettings *settings) {
+        // alertSetting is not used: with notifications allowed as banners, macOS reports it
+        // as not supported.
+        BOOL visible = settings.authorizationStatus == UNAuthorizationStatusAuthorized
+            && settings.alertStyle != UNAlertStyleNone;
+        os_log(self.log, "Notifications show: %{public}@ (authorization %ld, style %ld).",
+               @(visible), (long)settings.authorizationStatus, (long)settings.alertStyle);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            completion(visible);
+        });
+    }];
+}
+
+#pragma mark - Categories and Actions
+
+- (void)registerCategoryWithIdentifier:(NSString *)categoryIdentifier
+                      actionIdentifier:(NSString *)actionIdentifier
+                           actionTitle:(NSString *)actionTitle
+{
+    NSParameterAssert(categoryIdentifier);
+    NSParameterAssert(actionIdentifier);
+    NSParameterAssert(actionTitle);
+
+    Auto action = [UNNotificationAction actionWithIdentifier:actionIdentifier
+                                                       title:actionTitle
+                                                     options:UNNotificationActionOptionNone];
+    Auto category = [UNNotificationCategory categoryWithIdentifier:categoryIdentifier
+                                                           actions:@[action]
+                                                 intentIdentifiers:@[]
+                                                           options:UNNotificationCategoryOptionNone];
+    self.categories[categoryIdentifier] = category;
+    [self.center setNotificationCategories:[NSSet setWithArray:self.categories.allValues]];
+}
+
+#pragma mark - UNUserNotificationCenterDelegate
+
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center
+       willPresentNotification:(UNNotification *)notification
+         withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler
+{
+    // Without a delegate the system shows nothing while the app is active; that stays so for
+    // every notification but those with an action, which must be seen in time to be used.
+    Auto categoryIdentifier = notification.request.content.categoryIdentifier;
+    BOOL registered = self.categories[categoryIdentifier] != nil;
+    completionHandler(registered
+                      ? UNNotificationPresentationOptionBanner | UNNotificationPresentationOptionList
+                      : UNNotificationPresentationOptionNone);
+}
+
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center
+didReceiveNotificationResponse:(UNNotificationResponse *)response
+         withCompletionHandler:(void (^)(void))completionHandler
+{
+    Auto actionIdentifier = response.actionIdentifier;
+    BOOL isAction = ![actionIdentifier isEqualToString:UNNotificationDefaultActionIdentifier]
+        && ![actionIdentifier isEqualToString:UNNotificationDismissActionIdentifier];
+    Auto handler = self.actionHandler;
+    if(isAction && handler != nil)
+    {
+        Auto notificationIdentifier = response.notification.request.identifier;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            handler(notificationIdentifier, actionIdentifier);
+        });
+    }
+    completionHandler();
+}
+
 #pragma mark - Notification Handling
 
 - (void)clearAllDeliveredNotifications
 {
     [self.center removeAllDeliveredNotifications];
+}
+
+- (void)removeNotificationWithIdentifier:(NSString *)identifier
+{
+    NSParameterAssert(identifier);
+    [self.center removePendingNotificationRequestsWithIdentifiers:@[identifier]];
+    [self.center removeDeliveredNotificationsWithIdentifiers:@[identifier]];
 }
 
 - (void)postNotification:(__kindof KYAUserNotification *)notification
@@ -169,6 +250,10 @@
     if(self.userInfo != nil)
     {
         content.userInfo = self.userInfo;
+    }
+    if(self.categoryIdentifier != nil)
+    {
+        content.categoryIdentifier = self.categoryIdentifier;
     }
     return [content copy];
 }

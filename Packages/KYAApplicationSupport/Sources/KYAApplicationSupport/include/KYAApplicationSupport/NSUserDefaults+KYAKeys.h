@@ -14,6 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 // User Default Keys
 KYA_EXPORT NSString * const KYAUserDefaultsKeyActivateOnLaunch;
 KYA_EXPORT NSString * const KYAUserDefaultsKeyAllowDisplaySleep;
+KYA_EXPORT NSString * const KYAUserDefaultsKeySleepWhenTimeIsUp;
 KYA_EXPORT NSString * const KYAUserDefaultsKeyActivateOnExternalDisplayConnectedEnabled;
 KYA_EXPORT NSString * const KYAUserDefaultsKeyDeactivateOnUserSwitchEnabled;
 KYA_EXPORT NSString * const KYAUserDefaultsKeyMenuBarIconHighlightDisabled;
@@ -30,6 +31,8 @@ KYA_EXPORT NSString * const KYAUserDefaultsKeyLowPowerModeMonitoringEnabled;
 /// Returns YES if the app should allow the display to sleep while still keeping
 /// the system awake. This exposes the `caffeinate -i` command.
 @property (nonatomic, getter = kya_shouldAllowDisplaySleep) BOOL kya_allowDisplaySleep;
+
+@property (nonatomic, getter = kya_shouldSleepWhenTimeIsUp) BOOL kya_sleepWhenTimeIsUp;
 
 /// Returns YES if the menu bar icon should not be highlighted on left and right click.
 @property (nonatomic, getter = kya_isMenuBarIconHighlightDisabled) BOOL kya_menuBarIconHighlightDisabled;

@@ -59,6 +59,8 @@
 #define KYA_L10N_QUIT_ON_TIMER_EXPIRATION NSLocalizedString(@"Quit when activation duration is over", @"Quit when activation duration is over")
 #define KYA_L10N_ALLOW_DISPLAY_SLEEP NSLocalizedString(@"Allow the display to sleep", @"Allow the display to sleep")
 #define KYA_L10N_SLEEP_WHEN_TIME_IS_UP NSLocalizedString(@"Put the Mac to sleep when time is up", @"Put the Mac to sleep when time is up")
+#define KYA_L10N_SLEEP_NOTIFICATIONS_OFF NSLocalizedString(@"Notifications are off, so the Mac won't be put to sleep.", @"Notifications are off, so the Mac won't be put to sleep.")
+#define KYA_L10N_ALLOW_NOTIFICATIONS_ELLIPSIS NSLocalizedString(@"Allow Notifications…", @"Allow Notifications…")
 #define KYA_L10N_SLEEP_COUNTDOWN_TITLE NSLocalizedString(@"Putting the Mac to sleep in 30 seconds", @"Putting the Mac to sleep in 30 seconds")
 #define KYA_L10N_SLEEP_COUNTDOWN_BODY_TEXT NSLocalizedString(@"Time is up. Choose Cancel to leave it awake.", @"Time is up. Choose Cancel to leave it awake.")
 #define KYA_L10N_ACTIVATE_ON_EXTERNAL_DISPLAY NSLocalizedString(@"Activate when an external display is connected", @"Activate when an external display is connected")

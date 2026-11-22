@@ -14,6 +14,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (copy, nonatomic, readonly) NSString *title;
 @property (copy, nonatomic, readonly) NSString *key;
 @property (nonatomic, readwrite) BOOL value;
+/// Whether the setting can take effect now; its checkbox is greyed out when not. YES by default.
+@property (nonatomic, getter=isEnabled) BOOL enabled;
 
 - (instancetype)init NS_UNAVAILABLE;
 - (instancetype)initWithTitle:(NSString *)title key:(NSString *)defaultsKey;

@@ -49,6 +49,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)activationPanelDidRequestSettings:(KYAActivationPanelViewController *)panel;
 
+/// The link to the system's notification settings was clicked.
+- (void)activationPanelDidRequestNotificationSettings:(KYAActivationPanelViewController *)panel;
+
 @end
 
 NS_ASSUME_NONNULL_END

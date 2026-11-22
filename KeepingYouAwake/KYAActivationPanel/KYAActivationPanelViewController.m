@@ -44,6 +44,7 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
 @property (nonatomic) NSSwitch *displaySleepSwitch;
 @property (nonatomic) NSSwitch *sleepWhenTimeIsUpSwitch;
 @property (nonatomic) NSTextField *sleepWhenTimeIsUpLabel;
+@property (nonatomic) NSView *notificationsOffNotice;
 // Active state
 @property (nonatomic) NSStackView *activeStack;
 @property (nonatomic) NSTextField *statusLabel;
@@ -51,6 +52,9 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
 @property (nonatomic) NSSwitch *activeDisplaySleepSwitch;
 @property (nonatomic) NSSwitch *activeSleepWhenTimeIsUpSwitch;
 @property (nonatomic) NSTextField *activeSleepWhenTimeIsUpLabel;
+@property (nonatomic) NSView *activeNotificationsOffNotice;
+// Whether the app's notifications show; sleeping when time is up needs them for its Cancel.
+@property (nonatomic) BOOL alertsVisible;
 // Durations offered in the field, in the order of its items
 @property (nonatomic, copy) NSArray<KYAActivationDuration *> *durations;
 @property (nonatomic, nullable) NSTimer *refreshTimer;
@@ -157,6 +161,32 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     label.textColor = enabled ? NSColor.labelColor : NSColor.disabledControlTextColor;
 }
 
+/// Says that notifications are off, with a link to the system's notification settings.
+- (NSView *)makeNotificationsOffNotice
+{
+    Auto text = [NSTextField wrappingLabelWithString:KYA_L10N_SLEEP_NOTIFICATIONS_OFF];
+    text.textColor = NSColor.secondaryLabelColor;
+    text.font = [NSFont systemFontOfSize:NSFont.smallSystemFontSize];
+    text.preferredMaxLayoutWidth = KYAPanelWidth - 2 * KYAPanelInset - 2 * KYAGroupInset;
+
+    Auto link = [NSButton buttonWithTitle:KYA_L10N_ALLOW_NOTIFICATIONS_ELLIPSIS
+                                   target:self
+                                   action:@selector(openNotificationSettings:)];
+    link.bordered = NO;
+    link.attributedTitle = [[NSAttributedString alloc] initWithString:KYA_L10N_ALLOW_NOTIFICATIONS_ELLIPSIS attributes:@{
+        NSForegroundColorAttributeName: NSColor.linkColor,
+        NSFontAttributeName: [NSFont systemFontOfSize:NSFont.smallSystemFontSize],
+    }];
+
+    Auto notice = [NSStackView stackViewWithViews:@[text, link]];
+    notice.orientation = NSUserInterfaceLayoutOrientationVertical;
+    notice.alignment = NSLayoutAttributeLeading;
+    notice.spacing = 2.0f;
+    notice.edgeInsets = NSEdgeInsetsMake(0.0f, 0.0f, KYAGroupInset, 0.0f);
+    notice.hidden = YES;
+    return notice;
+}
+
 - (NSBox *)makeGroupSeparator
 {
     Auto separator = [NSBox new];
@@ -218,6 +248,7 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     Auto sleepToggle = [self makeDisplaySleepSwitchWithAction:NULL];
     self.sleepWhenTimeIsUpSwitch = sleepToggle;
     self.sleepWhenTimeIsUpLabel = [self makeSleepWhenTimeIsUpLabel];
+    self.notificationsOffNotice = [self makeNotificationsOffNotice];
 
     Auto group = [self makeGroupWithViews:@[
         durationRow,
@@ -227,6 +258,7 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
         [self makeRowWithLabel:KYA_L10N_ALLOW_DISPLAY_SLEEP control:toggle],
         [self makeGroupSeparator],
         [self makeRowWithWrappingLabel:self.sleepWhenTimeIsUpLabel control:sleepToggle],
+        self.notificationsOffNotice,
     ]];
 
     Auto start = [self makeMainButtonWithTitle:KYA_L10N_PANEL_ACTIVATE action:@selector(start:)];
@@ -285,6 +317,7 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     Auto sleepToggle = [self makeDisplaySleepSwitchWithAction:@selector(activeSleepWhenTimeIsUpDidChange:)];
     self.activeSleepWhenTimeIsUpSwitch = sleepToggle;
     self.activeSleepWhenTimeIsUpLabel = [self makeSleepWhenTimeIsUpLabel];
+    self.activeNotificationsOffNotice = [self makeNotificationsOffNotice];
 
     Auto group = [self makeGroupWithViews:@[
         statusRow,
@@ -292,6 +325,7 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
         [self makeRowWithLabel:KYA_L10N_ALLOW_DISPLAY_SLEEP control:toggle],
         [self makeGroupSeparator],
         [self makeRowWithWrappingLabel:self.activeSleepWhenTimeIsUpLabel control:sleepToggle],
+        self.activeNotificationsOffNotice,
     ]];
 
     Auto stop = [self makeMainButtonWithTitle:KYA_L10N_PANEL_DEACTIVATE action:@selector(stop:)];
@@ -336,8 +370,11 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
 - (void)viewWillAppear
 {
     [super viewWillAppear];
+    // Assumed until checked, so the notice does not flash up on every opening.
+    self.alertsVisible = YES;
     [self reloadDurations];
     [self refresh];
+    [self checkAlertsVisible];
 
     AutoWeak weakSelf = self;
     self.refreshTimer = [NSTimer scheduledTimerWithTimeInterval:1.0 repeats:YES block:^(NSTimer *timer) {
@@ -389,11 +426,27 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     [self updateSleepWhenTimeIsUpAvailability];
 }
 
-/// An indefinite or unreadable duration has no time to be up, so the switch is greyed out.
+- (void)checkAlertsVisible
+{
+    AutoWeak weakSelf = self;
+    [KYAUserNotificationCenter.sharedCenter getAlertsVisibleWithCompletion:^(BOOL visible) {
+        Auto strongSelf = weakSelf;
+        strongSelf.alertsVisible = visible;
+        strongSelf.notificationsOffNotice.hidden = visible;
+        strongSelf.activeNotificationsOffNotice.hidden = visible;
+        [strongSelf updateSleepWhenTimeIsUpAvailability];
+        [strongSelf refresh];
+    }];
+}
+
+/// An indefinite or unreadable duration has no time to be up, and without notifications there
+/// is no Cancel to offer, so in either case the switch is greyed out.
 - (void)updateSleepWhenTimeIsUpAvailability
 {
     BOOL timed = [self enteredTimeInterval] > 0;
-    [self setSwitch:self.sleepWhenTimeIsUpSwitch label:self.sleepWhenTimeIsUpLabel enabled:timed];
+    [self setSwitch:self.sleepWhenTimeIsUpSwitch
+              label:self.sleepWhenTimeIsUpLabel
+            enabled:timed && self.alertsVisible];
 }
 
 - (void)refresh
@@ -420,7 +473,7 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     self.activeSleepWhenTimeIsUpSwitch.state = sleepsWhenTimeIsUp ? NSControlStateValueOn : NSControlStateValueOff;
     [self setSwitch:self.activeSleepWhenTimeIsUpSwitch
               label:self.activeSleepWhenTimeIsUpLabel
-            enabled:fireDate != nil];
+            enabled:fireDate != nil && self.alertsVisible];
 }
 
 /// The popover takes its size from the view before either state is hidden, so it would keep
@@ -523,6 +576,11 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
 - (void)stop:(id)sender
 {
     [self.delegate activationPanelDidRequestDeactivation:self];
+}
+
+- (void)openNotificationSettings:(id)sender
+{
+    [self.delegate activationPanelDidRequestNotificationSettings:self];
 }
 
 - (void)showSettings:(id)sender

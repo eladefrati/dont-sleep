@@ -25,6 +25,7 @@
     {
         self.title = title;
         self.key = key;
+        self.enabled = YES;
     }
     return self;
 }

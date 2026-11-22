@@ -555,6 +555,12 @@
     [NSApplication.sharedApplication sendAction:NSSelectorFromString(@"showSettingsWindow:") to:nil from:self];
 }
 
+- (void)activationPanelDidRequestNotificationSettings:(KYAActivationPanelViewController *)panel
+{
+    [self.statusItemController closePanel];
+    [NSWorkspace.sharedWorkspace kya_openNotificationSettingsWithCompletionHandler:nil];
+}
+
 #pragma mark - KYASleepWakeTimerDelegate
 
 - (void)sleepWakeTimer:(KYASleepWakeTimer *)sleepWakeTimer willActivateWithTimeInterval:(NSTimeInterval)timeInterval

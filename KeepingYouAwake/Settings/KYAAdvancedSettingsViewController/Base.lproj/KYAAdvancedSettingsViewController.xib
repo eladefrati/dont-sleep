@@ -81,6 +81,7 @@
                                                         <connections>
                                                             <binding destination="SXh-jh-0qO" name="title" keyPath="objectValue.title" id="iT7-mu-TJ9"/>
                                                             <binding destination="SXh-jh-0qO" name="value" keyPath="objectValue.value" id="YEs-cj-fZB"/>
+                                                            <binding destination="SXh-jh-0qO" name="enabled" keyPath="objectValue.enabled" id="Ds1-En-aB1"/>
                                                         </connections>
                                                     </button>
                                                 </subviews>

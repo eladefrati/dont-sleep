@@ -1,9 +1,10 @@
 {
-  "fill" : "system-dark",
+  "fill" : {
+    "automatic-gradient" : "extended-gray:0.86665,1.00000"
+  },
   "groups" : [
     {
-      "blend-mode" : "normal",
-      "blur-material" : 0.5,
+      "blur-material" : null,
       "layers" : [
         {
           "blend-mode-specializations" : [
@@ -15,38 +16,23 @@
               "value" : "normal"
             }
           ],
-          "fill" : {
-            "solid" : "extended-gray:0.84536,1.00000"
-          },
           "glass" : true,
-          "hidden" : false,
           "image-name" : "AppIcon.svg",
           "name" : "Logo",
           "position" : {
             "scale" : 1,
             "translation-in-points" : [
               0,
-              14
+              0
             ]
           }
         }
       ],
-      "lighting" : "individual",
-      "opacity-specializations" : [
-        {
-          "appearance" : "dark",
-          "value" : 0.7
-        }
-      ],
       "shadow" : {
-        "kind" : "neutral",
+        "kind" : "layer-color",
         "opacity" : 0.5
       },
-      "specular" : true,
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
-      }
+      "specular" : true
     }
   ],
   "supported-platforms" : {

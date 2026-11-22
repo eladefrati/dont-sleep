@@ -128,7 +128,7 @@
     }
 
     // A new activation takes over from a countdown to sleep that is still running.
-    [self.sleepCountdown cancel];
+    [self.sleepCountdown abandon];
 
     Auto defaults = NSUserDefaults.standardUserDefaults;
     self.sleepsWhenTimeIsUp = sleepWhenTimeIsUp;
@@ -553,6 +553,16 @@
 {
     [self.statusItemController closePanel];
     [NSApplication.sharedApplication sendAction:NSSelectorFromString(@"showSettingsWindow:") to:nil from:self];
+}
+
+- (nullable NSDate *)sleepCountdownFireDateForActivationPanel:(KYAActivationPanelViewController *)panel
+{
+    return self.sleepCountdown.fireDate;
+}
+
+- (void)activationPanelDidRequestSleepCountdownCancel:(KYAActivationPanelViewController *)panel
+{
+    [self.sleepCountdown cancel];
 }
 
 - (void)activationPanelDidRequestNotificationSettings:(KYAActivationPanelViewController *)panel

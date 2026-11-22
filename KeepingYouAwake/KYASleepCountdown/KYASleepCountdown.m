@@ -38,7 +38,7 @@ static NSString * const KYASleepCountdownCancelActionIdentifier = @"KYASleepCoun
         center.actionHandler = ^(NSString *notificationIdentifier, NSString *actionIdentifier) {
             if([actionIdentifier isEqualToString:KYASleepCountdownCancelActionIdentifier])
             {
-                [weakSelf endWithSleep:NO];
+                [weakSelf cancel];
             }
         };
 
@@ -67,6 +67,11 @@ static NSString * const KYASleepCountdownCancelActionIdentifier = @"KYASleepCoun
     return self.timer != nil;
 }
 
+- (nullable NSDate *)fireDate
+{
+    return self.timer.fireDate;
+}
+
 - (void)startWithCompletion:(nullable dispatch_block_t)completion
 {
     if([self isRunning]) { return; }
@@ -88,6 +93,11 @@ static NSString * const KYASleepCountdownCancelActionIdentifier = @"KYASleepCoun
 }
 
 - (void)cancel
+{
+    [self endWithSleep:NO];
+}
+
+- (void)abandon
 {
     if(![self isRunning]) { return; }
 
@@ -159,7 +169,7 @@ static NSString * const KYASleepCountdownCancelActionIdentifier = @"KYASleepCoun
 
 - (void)applicationWillTerminate:(NSNotification *)notification
 {
-    [self cancel];
+    [self abandon];
 }
 
 @end

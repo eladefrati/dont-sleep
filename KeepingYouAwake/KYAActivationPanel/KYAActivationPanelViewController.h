@@ -49,6 +49,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)activationPanelDidRequestSettings:(KYAActivationPanelViewController *)panel;
 
+/// When the countdown to sleep after time is up ends, or nil when none is running.
+- (nullable NSDate *)sleepCountdownFireDateForActivationPanel:(KYAActivationPanelViewController *)panel;
+
+/// Cancel was clicked on the countdown to sleep.
+- (void)activationPanelDidRequestSleepCountdownCancel:(KYAActivationPanelViewController *)panel;
+
 /// The link to the system's notification settings was clicked.
 - (void)activationPanelDidRequestNotificationSettings:(KYAActivationPanelViewController *)panel;
 

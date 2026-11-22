@@ -39,6 +39,8 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
 @interface KYAActivationPanelViewController () <NSComboBoxDelegate>
 // Idle state
 @property (nonatomic) NSStackView *idleStack;
+@property (nonatomic) NSView *sleepCountdownGroup;
+@property (nonatomic) NSTextField *sleepCountdownLabel;
 @property (nonatomic) NSComboBox *durationField;
 @property (nonatomic) NSTextField *formatHintLabel;
 @property (nonatomic) NSSwitch *displaySleepSwitch;
@@ -263,10 +265,22 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
 
     Auto start = [self makeMainButtonWithTitle:KYA_L10N_PANEL_ACTIVATE action:@selector(start:)];
 
-    Auto stack = [NSStackView stackViewWithViews:@[group, start]];
+    // Shown above the settings only while the Mac is about to be put to sleep
+    Auto countdownLabel = [NSTextField wrappingLabelWithString:@""];
+    countdownLabel.font = [NSFont monospacedDigitSystemFontOfSize:NSFont.systemFontSize weight:NSFontWeightSemibold];
+    countdownLabel.preferredMaxLayoutWidth = 140.0f;
+    self.sleepCountdownLabel = countdownLabel;
+    Auto cancel = [NSButton buttonWithTitle:KYA_L10N_CANCEL target:self action:@selector(cancelSleepCountdown:)];
+    cancel.controlSize = NSControlSizeSmall;
+    Auto countdownGroup = [self makeGroupWithViews:@[[self makeRowWithWrappingLabel:countdownLabel control:cancel]]];
+    countdownGroup.hidden = YES;
+    self.sleepCountdownGroup = countdownGroup;
+
+    Auto stack = [NSStackView stackViewWithViews:@[countdownGroup, group, start]];
     stack.orientation = NSUserInterfaceLayoutOrientationVertical;
     stack.alignment = NSLayoutAttributeLeading;
     stack.spacing = 12.0f;
+    [countdownGroup.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
     [group.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
     [start.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
     self.idleStack = stack;
@@ -455,6 +469,7 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     BOOL active = [delegate isActiveForActivationPanel:self];
     self.idleStack.hidden = active;
     self.activeStack.hidden = !active;
+    [self refreshSleepCountdown];
     [self fitPopoverToContent];
     if(!active) { return; }
 
@@ -474,6 +489,18 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
     [self setSwitch:self.activeSleepWhenTimeIsUpSwitch
               label:self.activeSleepWhenTimeIsUpLabel
             enabled:fireDate != nil && self.alertsVisible];
+}
+
+- (void)refreshSleepCountdown
+{
+    Auto fireDate = [self.delegate sleepCountdownFireDateForActivationPanel:self];
+    self.sleepCountdownGroup.hidden = fireDate == nil;
+    if(fireDate == nil) { return; }
+
+    NSInteger seconds = MAX((NSInteger)ceil(fireDate.timeIntervalSinceNow), 1);
+    self.sleepCountdownLabel.stringValue = seconds == 1
+        ? KYA_L10N_PANEL_SLEEPING_IN_ONE_SECOND
+        : KYA_L10N_PANEL_SLEEPING_IN_SECONDS(seconds);
 }
 
 /// The popover takes its size from the view before either state is hidden, so it would keep
@@ -576,6 +603,12 @@ static const CGFloat KYAGroupRowHeight = 38.0f;
 - (void)stop:(id)sender
 {
     [self.delegate activationPanelDidRequestDeactivation:self];
+}
+
+- (void)cancelSleepCountdown:(id)sender
+{
+    [self.delegate activationPanelDidRequestSleepCountdownCancel:self];
+    [self refresh];
 }
 
 - (void)openNotificationSettings:(id)sender

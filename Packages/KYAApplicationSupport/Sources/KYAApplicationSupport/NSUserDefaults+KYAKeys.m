@@ -22,10 +22,10 @@
 // and for a user defaults key constant
 // e.g. `KYA_EXPORT NSString * const KYAUserDefaultsKeySomethingEnabled;`
 // which will create an actual string key in the pre-defined format
-// e.g. `info.marcel-dierkes.KeepingYouAwake.SomethingEnabled`
+// e.g. `com.eladefrati.dont-sleep.SomethingEnabled`
 #define KYA_GENERATE_BOOL_PROPERTY(_short_getter_name, _property_name, _short_defaults_key) \
 NSString * const KYAUserDefaultsKey##_short_defaults_key =                                  \
-    @"info.marcel-dierkes.KeepingYouAwake." #_short_defaults_key;                           \
+    @"com.eladefrati.dont-sleep." #_short_defaults_key;                                     \
                                                                                             \
 - (BOOL)kya_##_short_getter_name                                                            \
 {                                                                                           \
@@ -73,7 +73,7 @@ KYA_GENERATE_BOOL_PROPERTY(isLowPowerModeMonitoringEnabled,
 
 #pragma mark - Battery Capacity Threshold
 
-NSString * const KYAUserDefaultsKeyBatteryCapacityThreshold = @"info.marcel-dierkes.KeepingYouAwake.BatteryCapacityThreshold";
+NSString * const KYAUserDefaultsKeyBatteryCapacityThreshold = @"com.eladefrati.dont-sleep.BatteryCapacityThreshold";
 
 - (CGFloat)kya_batteryCapacityThreshold
 {

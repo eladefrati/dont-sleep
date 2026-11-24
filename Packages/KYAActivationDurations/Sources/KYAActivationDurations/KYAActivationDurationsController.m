@@ -15,7 +15,7 @@
 
 NSNotificationName const KYAActivationDurationsDidChangeNotification = @"KYAActivationDurationsDidChangeNotification";
 
-static NSString * const KYADefaultsKeyDurations = @"info.marcel-dierkes.KeepingYouAwake.Durations";
+static NSString * const KYADefaultsKeyDurations = @"com.eladefrati.dont-sleep.Durations";
 
 @interface KYAActivationDurationsController ()
 @property (nonatomic, readwrite) NSUserDefaults *userDefaults;

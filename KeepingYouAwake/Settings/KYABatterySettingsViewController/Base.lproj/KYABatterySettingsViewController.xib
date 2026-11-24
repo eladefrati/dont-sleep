@@ -34,7 +34,7 @@
                     <connections>
                         <action selector="batterySettingsDidChange:" target="-2" id="iiW-Np-tZJ"/>
                         <binding destination="-2" name="enabled" keyPath="device.batteryMonitor.hasBattery" id="MAh-Qj-xBb"/>
-                        <binding destination="emK-Lf-1No" name="value" keyPath="values.info.marcel-dierkes.KeepingYouAwake.BatteryCapacityThresholdEnabled" id="o3M-xV-1zK"/>
+                        <binding destination="emK-Lf-1No" name="value" keyPath="values.com.eladefrati.dont-sleep.BatteryCapacityThresholdEnabled" id="o3M-xV-1zK"/>
                     </connections>
                 </button>
                 <customView translatesAutoresizingMaskIntoConstraints="NO" id="hj3-BW-E68" userLabel="Battery Limit Container View">
@@ -61,8 +61,8 @@
                                         <integer key="NSNullPlaceholder" value="-1"/>
                                     </dictionary>
                                 </binding>
-                                <binding destination="emK-Lf-1No" name="value" keyPath="values.info.marcel-dierkes.KeepingYouAwake.BatteryCapacityThreshold" id="1It-dn-dFz"/>
-                                <binding destination="emK-Lf-1No" name="enabled" keyPath="values.info.marcel-dierkes.KeepingYouAwake.BatteryCapacityThresholdEnabled" id="wE0-ra-vGq"/>
+                                <binding destination="emK-Lf-1No" name="value" keyPath="values.com.eladefrati.dont-sleep.BatteryCapacityThreshold" id="1It-dn-dFz"/>
+                                <binding destination="emK-Lf-1No" name="enabled" keyPath="values.com.eladefrati.dont-sleep.BatteryCapacityThresholdEnabled" id="wE0-ra-vGq"/>
                             </connections>
                         </slider>
                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="juu-aR-gQR">
@@ -130,7 +130,7 @@
                     <connections>
                         <action selector="batterySettingsDidChange:" target="-2" id="nJ2-aa-dGD"/>
                         <binding destination="-2" name="enabled" keyPath="device.lowPowerModeMonitor.supportsLowPowerMode" id="UmW-9Y-9Nc"/>
-                        <binding destination="emK-Lf-1No" name="value" keyPath="values.info.marcel-dierkes.KeepingYouAwake.LowPowerModeMonitoringEnabled" id="GdL-wN-B4a"/>
+                        <binding destination="emK-Lf-1No" name="value" keyPath="values.com.eladefrati.dont-sleep.LowPowerModeMonitoringEnabled" id="GdL-wN-B4a"/>
                     </connections>
                 </button>
                 <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" preferredMaxLayoutWidth="390" translatesAutoresizingMaskIntoConstraints="NO" id="Mze-JO-dez">

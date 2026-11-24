@@ -60,7 +60,7 @@
                                         <font key="font" metaFont="system"/>
                                     </buttonCell>
                                     <connections>
-                                        <binding destination="CIJ-dN-fzc" name="value" keyPath="values.info.marcel-dierkes.KeepingYouAwake.ActivateOnLaunch" id="pxq-C2-8dh"/>
+                                        <binding destination="CIJ-dN-fzc" name="value" keyPath="values.com.eladefrati.dont-sleep.ActivateOnLaunch" id="pxq-C2-8dh"/>
                                     </connections>
                                 </button>
                                 <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7TS-9r-AsF">

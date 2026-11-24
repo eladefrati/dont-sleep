@@ -10,5 +10,5 @@
 
 NS_INLINE os_log_t KYALogCreateWithCategory(const char *category)
 {
-    return os_log_create("info.marcel-dierkes.KeepingYouAwake", category);
+    return os_log_create("com.eladefrati.dont-sleep", category);
 }

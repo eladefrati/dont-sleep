@@ -32,7 +32,7 @@
     self = [super init];
     if(self)
     {
-        self.eventQueue = dispatch_queue_create("info.marcel-dierkes.KeepingYouAwake.EventQueue", DISPATCH_QUEUE_SERIAL);
+        self.eventQueue = dispatch_queue_create("com.eladefrati.dont-sleep.EventQueue", DISPATCH_QUEUE_SERIAL);
         self.eventTable = [NSMapTable strongToStrongObjectsMapTable];
         self.log = KYALogCreateWithCategory("ApplicationEvents");
     }

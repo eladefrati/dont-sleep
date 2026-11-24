@@ -103,7 +103,7 @@ NS_INLINE void KYALaunchAtLoginAppServiceSetEnabled(BOOL enabled) API_AVAILABLE(
 #pragma mark - User Default (Legacy)
 
 static NSString * const KYALauncherBundleIdentifier = @"com.eladefrati.dont-sleep.Launcher";
-static NSString * const KYALauncherStateUserDefaultsKey = @"info.marcel-dierkes.KeepingYouAwake.LaunchAtLogin";
+static NSString * const KYALauncherStateUserDefaultsKey = @"com.eladefrati.dont-sleep.LaunchAtLogin";
 
 NS_INLINE BOOL KYALaunchAtLoginUserDefaultExists()
 {

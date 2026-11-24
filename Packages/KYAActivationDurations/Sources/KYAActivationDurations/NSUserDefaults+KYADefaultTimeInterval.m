@@ -8,7 +8,7 @@
 #import <KYAActivationDurations/NSUserDefaults+KYADefaultTimeInterval.h>
 #import <KYACommon/KYACommon.h>
 
-NSString * const KYAUserDefaultsKeyDefaultTimeInterval = @"info.marcel-dierkes.KeepingYouAwake.TimeInterval";
+NSString * const KYAUserDefaultsKeyDefaultTimeInterval = @"com.eladefrati.dont-sleep.TimeInterval";
 
 @implementation NSUserDefaults (KYADefaultTimeInterval)
 @dynamic kya_defaultTimeInterval;

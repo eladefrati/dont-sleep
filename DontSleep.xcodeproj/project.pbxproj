@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		F0D5000000000000000000A4 /* DSLActivationPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = F0D5000000000000000000A3 /* DSLActivationPanelViewController.m */; };
 		F0D5000000000000000000B4 /* DSLSleepCountdown.m in Sources */ = {isa = PBXBuildFile; fileRef = F0D5000000000000000000B3 /* DSLSleepCountdown.m */; };
-		DA085D1021D6BAB6003D9B1B /* container-migration.plist in Resources */ = {isa = PBXBuildFile; fileRef = DA085D0F21D6BAB6003D9B1B /* container-migration.plist */; };
 		DA13771A25E969FF00FB0FAD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DA13771925E969FF00FB0FAD /* Assets.xcassets */; };
 		DA25063027C2486D0052CCD8 /* DSLDeviceInfo in Frameworks */ = {isa = PBXBuildFile; productRef = DA25062F27C2486D0052CCD8 /* DSLDeviceInfo */; };
 		DA2CCD5F26F8754C00568BDD /* DSLSettingsContentViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = DA2CCD5E26F8754C00568BDD /* DSLSettingsContentViewController.m */; };
@@ -93,7 +92,6 @@
 		F0D5000000000000000000A3 /* DSLActivationPanelViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DSLActivationPanelViewController.m; sourceTree = "<group>"; };
 		F0D5000000000000000000B2 /* DSLSleepCountdown.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DSLSleepCountdown.h; sourceTree = "<group>"; };
 		F0D5000000000000000000B3 /* DSLSleepCountdown.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DSLSleepCountdown.m; sourceTree = "<group>"; };
-		DA085D0F21D6BAB6003D9B1B /* container-migration.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "container-migration.plist"; sourceTree = "<group>"; };
 		DA0CA9FE21D0111600879C8B /* DontSleep.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DontSleep.entitlements; sourceTree = "<group>"; };
 		DA13771925E969FF00FB0FAD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DA2CCD5D26F8754C00568BDD /* DSLSettingsContentViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DSLSettingsContentViewController.h; sourceTree = "<group>"; };
@@ -398,7 +396,6 @@
 				DA99FF672E2ACF49003B3E09 /* AppIcon.icon */,
 				DA13771925E969FF00FB0FAD /* Assets.xcassets */,
 				DAE9C00D26107E1A00F9ED76 /* Configuration.xcconfig */,
-				DA085D0F21D6BAB6003D9B1B /* container-migration.plist */,
 				DA637B3D19F14693004C8838 /* Info.plist */,
 				DA0CA9FE21D0111600879C8B /* DontSleep.entitlements */,
 				DA4F7F502A3F21E100C7C076 /* Localizable.xcstrings */,
@@ -522,7 +519,6 @@
 				DA4835F026F8CF100073A062 /* DSLAdvancedSettingsViewController.xib in Resources */,
 				DA4F7F472A3F218D00C7C076 /* DSLSettings.xcstrings in Resources */,
 				DAD9834926F8A9AE00234FB8 /* DSLAboutSettingsViewController.xib in Resources */,
-				DA085D1021D6BAB6003D9B1B /* container-migration.plist in Resources */,
 				DAD983A726F9C46600234FB8 /* DSLAddDurationViewController.xib in Resources */,
 				DA13771A25E969FF00FB0FAD /* Assets.xcassets in Resources */,
 				DA96767F27CA720E00A9DCB8 /* DSLBatterySettingsViewController.xib in Resources */,

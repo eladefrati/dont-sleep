@@ -89,13 +89,13 @@ DSL_GENERATE_BOOL_TEST(isLowPowerModeMonitoringEnabled,
     // Below 10%
     defaults.dsl_batteryCapacityThreshold = 0.1f;
     XCTAssertEqual([defaults dsl_batteryCapacityThreshold], 10.0f);
-    XCTAssertEqual([defaults floatForKey:key], 0.1f); // TODO: Maybe the setter should catch this?
+    XCTAssertEqual([defaults floatForKey:key], 0.1f);
     
     [defaults setFloat:0.2f forKey:key];
     XCTAssertEqual([defaults dsl_batteryCapacityThreshold], 10.0f);
     
     // Over 100%
-    defaults.dsl_batteryCapacityThreshold = 512.0f; // TODO: Maybe this should be invalid?
+    defaults.dsl_batteryCapacityThreshold = 512.0f;
     XCTAssertEqual([defaults dsl_batteryCapacityThreshold], 512.0f);
     XCTAssertEqual([defaults floatForKey:key], 512.0f);
 }

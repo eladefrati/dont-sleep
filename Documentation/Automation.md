@@ -1,13 +1,13 @@
-# KeepingYouAwake Automation
+# Don't Sleep! Automation
 
 ## URL Scheme
 
-KeepingYouAwake supports the `keepingyouawake:///` URL scheme to activate and deactive the app externally.
+Don't Sleep! supports the `dontsleep:///` URL scheme to activate and deactive the app externally.
 
 ### activate
 
 ```
-keepingyouawake:///activate
+dontsleep:///activate
 ```
 
 Activates and prevents sleep for the configured default duration.
@@ -15,7 +15,7 @@ Activates and prevents sleep for the configured default duration.
 #### activate?seconds=X
 
 ```
-keepingyouawake:///activate?seconds=30
+dontsleep:///activate?seconds=30
 ```
 
 Activates and prevents sleep for exactly 30 seconds.
@@ -23,7 +23,7 @@ Activates and prevents sleep for exactly 30 seconds.
 #### activate?minutes=X
 
 ```
-keepingyouawake:///activate?minutes=5
+dontsleep:///activate?minutes=5
 ```
 
 Activates and prevents sleep for exactly 5 minutes.
@@ -31,7 +31,7 @@ Activates and prevents sleep for exactly 5 minutes.
 #### activate?hours=X
 
 ```
-keepingyouawake:///activate?hours=2
+dontsleep:///activate?hours=2
 ```
 
 Activates and prevents sleep for exactly 2 hours.
@@ -41,7 +41,7 @@ _Please note: the seconds, minutes and hours parameters cannot be combined at th
 ### deactivate
 
 ```
-keepingyouawake:///deactivate
+dontsleep:///deactivate
 ```
 
 Deactivates and allows the system to go to sleep.
@@ -49,18 +49,18 @@ Deactivates and allows the system to go to sleep.
 ### toggle
 
 ```
-keepingyouawake:///toggle
+dontsleep:///toggle
 ```
 
 Toggles the activation state between activated and deactivated.
 
 ## Command Line Usage
 
-The URL scheme can be used together with the `open` command to control KeepingYouAwake from the command line.
+The URL scheme can be used together with the `open` command to control Don't Sleep! from the command line.
 
 ```
-open -g "keepingyouawake:///activate"
-open -g "keepingyouawake:///activate?seconds=30"
-open -g "keepingyouawake:///deactivate"
-open -g "keepingyouawake:///toggle"
+open -g "dontsleep:///activate"
+open -g "dontsleep:///activate?seconds=30"
+open -g "dontsleep:///deactivate"
+open -g "dontsleep:///toggle"
 ```

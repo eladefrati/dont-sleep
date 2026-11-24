@@ -12,7 +12,16 @@ It does not keep a MacBook with a closed lid awake.
 
 ## Building
 
-Signing uses a local, untracked `Local.xcconfig`:
+The project signs ad hoc ("Sign to Run Locally"), so it builds without an Apple developer account:
+
+```
+xcodebuild build -workspace DontSleep.xcworkspace -scheme DontSleep \
+  -configuration Release -derivedDataPath build
+```
+
+The app is `build/Build/Products/Release/Don't Sleep!.app`.
+
+To sign with your own team, put the settings in an untracked `Local.xcconfig` and add `-xcconfig Local.xcconfig` to the command:
 
 ```
 DEVELOPMENT_TEAM = <your team id>
@@ -21,12 +30,11 @@ CODE_SIGN_IDENTITY = Apple Development
 PROVISIONING_PROFILE_SPECIFIER =
 ```
 
-```
-xcodebuild build -workspace DontSleep.xcworkspace -scheme DontSleep \
-  -configuration Release -derivedDataPath build -xcconfig Local.xcconfig
-```
+To run the tests:
 
-The app is `build/Build/Products/Release/Don't Sleep!.app`.
+```
+xcodebuild test -workspace DontSleep.xcworkspace -scheme DontSleep -derivedDataPath build
+```
 
 ## Credits and licence
 

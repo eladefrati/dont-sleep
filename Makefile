@@ -7,7 +7,6 @@ WORKSPACE = $(NAME).xcworkspace
 
 BUILD_DIR = build
 OUTPUT_DIR = dist
-LOCALIZATIONS_DIR = Localizations
 
 XCODEBUILD = set -o pipefail && env NSUnbufferedIO=YES xcodebuild
 BEAUTIFY = | xcbeautify
@@ -46,20 +45,6 @@ test-with-sanitizers:
 	$(SAVE_LOG) \
 	$(BEAUTIFY)
 PHONY: test-with-sanitizers
-
-l10n-export:
-	Localizations/l10n-export.sh
-.PHONY: l10n-export
-
-l10n-import:
-	Localizations/l10n-import.sh
-.PHONY: l10n-export
-
-l10n-update:
-	$(MAKE) l10n-export
-	$(MAKE) l10n-import
-	$(MAKE) l10n-export
-.PHONY: l10n-update
 
 $(OUTPUT_DIR)/$(NAME).xcarchive:
 	$(XCODEBUILD) archive \

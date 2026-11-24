@@ -500,27 +500,6 @@
 			knownRegions = (
 				en,
 				Base,
-				de,
-				fr,
-				ko,
-				es,
-				nl,
-				da,
-				tr,
-				zh,
-				"zh-Hant",
-				pl,
-				pt,
-				id,
-				ru,
-				uk,
-				ja,
-				it,
-				sk,
-				vi,
-				hi,
-				el,
-				fi,
 			);
 			mainGroup = DA637B3019F14693004C8838;
 			packageReferences = (

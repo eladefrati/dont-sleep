@@ -1,12 +1,10 @@
 NAME = DontSleep
-VERSION = 1.6.6
 
 SCHEME = $(NAME)
 TARGET = $(NAME)
 WORKSPACE = $(NAME).xcworkspace
 
 BUILD_DIR = build
-OUTPUT_DIR = dist
 
 XCODEBUILD = set -o pipefail && env NSUnbufferedIO=YES xcodebuild
 BEAUTIFY = | xcbeautify
@@ -17,11 +15,7 @@ default: clean
 
 clean:
 	$(RM) -r $(BUILD_DIR)
-PHONY: clean
-
-dist-clean:
-	$(RM) -r $(OUTPUT_DIR)
-PHONY: dist-clean
+.PHONY: clean
 
 test:
 	@mkdir -p "$(BUILD_DIR)"
@@ -32,7 +26,7 @@ test:
 	$(DISABLE_PACKAGE_RESOLUTION) \
 	$(SAVE_LOG) \
 	$(BEAUTIFY)
-PHONY: test
+.PHONY: test
 
 test-with-sanitizers:
 	@mkdir -p "$(BUILD_DIR)"
@@ -44,32 +38,4 @@ test-with-sanitizers:
 	$(DISABLE_PACKAGE_RESOLUTION) \
 	$(SAVE_LOG) \
 	$(BEAUTIFY)
-PHONY: test-with-sanitizers
-
-$(OUTPUT_DIR)/$(NAME).xcarchive:
-	$(XCODEBUILD) archive \
-	-workspace "$(WORKSPACE)" \
-	-scheme "$(SCHEME)" \
-	-archivePath "$(OUTPUT_DIR)/$(NAME).xcarchive" \
-	$(DISABLE_PACKAGE_RESOLUTION) \
-	$(SAVE_LOG) \
-	$(BEAUTIFY)
-
-$(OUTPUT_DIR)/$(NAME).pkg: $(OUTPUT_DIR)/$(NAME).xcarchive
-	$(XCODEBUILD) \
-	-exportArchive \
-	-archivePath "$(OUTPUT_DIR)/$(NAME).xcarchive" \
-	-exportPath "$(OUTPUT_DIR)/" \
-	-exportOptionsPlist "ExportOptions.plist" \
-	$(DISABLE_PACKAGE_RESOLUTION) \
-	$(SAVE_LOG) \
-	$(BEAUTIFY)
-
-$(OUTPUT_DIR)/$(NAME)-$(VERSION).zip:
-	@echo "Exporting $(OUTPUT_DIR)/$(NAME)-$(VERSION).zip..."
-	@ditto -c -k --sequesterRsrc --keepParent $(OUTPUT_DIR)/$(NAME).app $(OUTPUT_DIR)/$(NAME)-$(VERSION).zip
-
-dist: $(OUTPUT_DIR)/$(NAME)-$(VERSION).zip
-	@echo "Verifying code signing identity..."
-	@spctl -a -vv $(OUTPUT_DIR)/$(NAME).app
-PHONY: dist
+.PHONY: test-with-sanitizers

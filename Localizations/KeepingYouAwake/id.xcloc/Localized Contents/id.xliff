@@ -147,7 +147,7 @@ Klik kanan untuk menampilkan menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Settings/KYAAdvancedSettingsViewController/Base.lproj/KYAAdvancedSettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
+  <file original="KeepingYouAwake/Settings/DSLAdvancedSettingsViewController/Base.lproj/DSLAdvancedSettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="16.4" build-num="16F6"/>
     </header>
@@ -168,7 +168,7 @@ Klik kanan untuk menampilkan menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Settings/KYABatterySettingsViewController/Base.lproj/KYABatterySettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
+  <file original="KeepingYouAwake/Settings/DSLBatterySettingsViewController/Base.lproj/DSLBatterySettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="16.4" build-num="16F6"/>
     </header>
@@ -218,7 +218,7 @@ Klik kanan untuk menampilkan menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Settings/KYADurationSettingsViewController/Base.lproj/KYAAddDurationViewController.xib" source-language="en" target-language="id" datatype="plaintext">
+  <file original="KeepingYouAwake/Settings/DSLDurationSettingsViewController/Base.lproj/DSLAddDurationViewController.xib" source-language="en" target-language="id" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="16.4" build-num="16F6"/>
     </header>
@@ -254,7 +254,7 @@ Klik kanan untuk menampilkan menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Settings/KYADurationSettingsViewController/Base.lproj/KYADurationSettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
+  <file original="KeepingYouAwake/Settings/DSLDurationSettingsViewController/Base.lproj/DSLDurationSettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="16.4" build-num="16F6"/>
     </header>
@@ -296,7 +296,7 @@ Klik kanan untuk menampilkan menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Settings/KYAGeneralSettingsViewController/Base.lproj/KYAGeneralSettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
+  <file original="KeepingYouAwake/Settings/DSLGeneralSettingsViewController/Base.lproj/DSLGeneralSettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="16.4" build-num="16F6"/>
     </header>
@@ -332,7 +332,7 @@ Klik kanan untuk menampilkan menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Settings/KYASettings.xcstrings" source-language="en" target-language="id" datatype="plaintext">
+  <file original="KeepingYouAwake/Settings/DSLSettings.xcstrings" source-language="en" target-language="id" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="16.4" build-num="16F6"/>
     </header>
@@ -374,7 +374,7 @@ Klik kanan untuk menampilkan menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Settings/KYAUpdateSettingsViewController/Base.lproj/KYAUpdateSettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
+  <file original="KeepingYouAwake/Settings/DSLUpdateSettingsViewController/Base.lproj/DSLUpdateSettingsViewController.xib" source-language="en" target-language="id" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="16.4" build-num="16F6"/>
     </header>
@@ -396,7 +396,7 @@ Klik kanan untuk menampilkan menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KYALauncher/InfoPlist.xcstrings" source-language="en" target-language="id" datatype="plaintext">
+  <file original="DSLLauncher/InfoPlist.xcstrings" source-language="en" target-language="id" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="16.4" build-num="16F6"/>
     </header>

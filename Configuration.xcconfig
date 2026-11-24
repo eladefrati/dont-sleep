@@ -14,8 +14,8 @@ MARKETING_VERSION = 2026.11.22.1
 CURRENT_PROJECT_VERSION = 2026.11.22.1
 
 // The KeepingYouAwake version and commit this fork is based on. Update both when merging upstream.
-KYA_UPSTREAM_VERSION = 1.6.9
-KYA_UPSTREAM_COMMIT = 2be93dd
+DSL_UPSTREAM_VERSION = 1.6.9
+DSL_UPSTREAM_COMMIT = 2be93dd
 
 GENERATE_INFOPLIST_FILE = YES
 INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities

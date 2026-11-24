@@ -41,30 +41,30 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "KYAActivationDurationsTests"
-               BuildableName = "KYAActivationDurationsTests"
-               BlueprintName = "KYAActivationDurationsTests"
-               ReferencedContainer = "container:Packages/KYAActivationDurations">
+               BlueprintIdentifier = "DSLActivationDurationsTests"
+               BuildableName = "DSLActivationDurationsTests"
+               BlueprintName = "DSLActivationDurationsTests"
+               ReferencedContainer = "container:Packages/DSLActivationDurations">
             </BuildableReference>
          </TestableReference>
          <TestableReference
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "KYAApplicationEventsTests"
-               BuildableName = "KYAApplicationEventsTests"
-               BlueprintName = "KYAApplicationEventsTests"
-               ReferencedContainer = "container:Packages/KYAApplicationEvents">
+               BlueprintIdentifier = "DSLApplicationEventsTests"
+               BuildableName = "DSLApplicationEventsTests"
+               BlueprintName = "DSLApplicationEventsTests"
+               ReferencedContainer = "container:Packages/DSLApplicationEvents">
             </BuildableReference>
          </TestableReference>
          <TestableReference
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "KYAApplicationSupportTests"
-               BuildableName = "KYAApplicationSupportTests"
-               BlueprintName = "KYAApplicationSupportTests"
-               ReferencedContainer = "container:Packages/KYAApplicationSupport">
+               BlueprintIdentifier = "DSLApplicationSupportTests"
+               BuildableName = "DSLApplicationSupportTests"
+               BlueprintName = "DSLApplicationSupportTests"
+               ReferencedContainer = "container:Packages/DSLApplicationSupport">
             </BuildableReference>
          </TestableReference>
       </Testables>

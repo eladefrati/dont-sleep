@@ -168,7 +168,7 @@ Right click to show menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Preferences/KYAAdvancedPreferencesViewController/Base.lproj/KYAAdvancedPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
+  <file original="KeepingYouAwake/Preferences/DSLAdvancedPreferencesViewController/Base.lproj/DSLAdvancedPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="15.0" build-num="15A5160n"/>
     </header>
@@ -195,7 +195,7 @@ Right click to show menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Preferences/KYABatteryPreferencesViewController/Base.lproj/KYABatteryPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
+  <file original="KeepingYouAwake/Preferences/DSLBatteryPreferencesViewController/Base.lproj/DSLBatteryPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="15.0" build-num="15A5160n"/>
     </header>
@@ -247,7 +247,7 @@ Right click to show menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Preferences/KYADurationPreferencesViewController/Base.lproj/KYAAddDurationPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
+  <file original="KeepingYouAwake/Preferences/DSLDurationPreferencesViewController/Base.lproj/DSLAddDurationPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="15.0" build-num="15A5160n"/>
     </header>
@@ -284,7 +284,7 @@ Right click to show menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Preferences/KYADurationPreferencesViewController/Base.lproj/KYADurationPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
+  <file original="KeepingYouAwake/Preferences/DSLDurationPreferencesViewController/Base.lproj/DSLDurationPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="15.0" build-num="15A5160n"/>
     </header>
@@ -341,7 +341,7 @@ Right click to show menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Preferences/KYAGeneralPreferencesViewController/Base.lproj/KYAGeneralPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
+  <file original="KeepingYouAwake/Preferences/DSLGeneralPreferencesViewController/Base.lproj/DSLGeneralPreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="15.0" build-num="15A5160n"/>
     </header>
@@ -373,7 +373,7 @@ Right click to show menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Preferences/KYAPreferences.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+  <file original="KeepingYouAwake/Preferences/DSLPreferences.xcstrings" source-language="en" target-language="en" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="15.0" build-num="15A5160n"/>
     </header>
@@ -415,7 +415,7 @@ Right click to show menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KeepingYouAwake/Preferences/KYAUpdatePreferencesViewController/Base.lproj/KYAUpdatePreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
+  <file original="KeepingYouAwake/Preferences/DSLUpdatePreferencesViewController/Base.lproj/DSLUpdatePreferencesViewController.xib" source-language="en" target-language="en" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="15.0" build-num="15A5160n"/>
     </header>
@@ -437,7 +437,7 @@ Right click to show menu</target>
       </trans-unit>
     </body>
   </file>
-  <file original="KYALauncher/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+  <file original="DSLLauncher/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
     <header>
       <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="15.0" build-num="15A5160n"/>
     </header>

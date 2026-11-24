@@ -39,30 +39,30 @@
   "testTargets" : [
     {
       "target" : {
-        "containerPath" : "container:Packages\/KYAActivationDurations",
-        "identifier" : "KYAActivationDurationsTests",
-        "name" : "KYAActivationDurationsTests"
+        "containerPath" : "container:Packages\/DSLActivationDurations",
+        "identifier" : "DSLActivationDurationsTests",
+        "name" : "DSLActivationDurationsTests"
       }
     },
     {
       "target" : {
-        "containerPath" : "container:Packages\/KYAApplicationEvents",
-        "identifier" : "KYAApplicationEventsTests",
-        "name" : "KYAApplicationEventsTests"
+        "containerPath" : "container:Packages\/DSLApplicationEvents",
+        "identifier" : "DSLApplicationEventsTests",
+        "name" : "DSLApplicationEventsTests"
       }
     },
     {
       "target" : {
-        "containerPath" : "container:Packages\/KYAApplicationSupport",
-        "identifier" : "KYAApplicationSupportTests",
-        "name" : "KYAApplicationSupportTests"
+        "containerPath" : "container:Packages\/DSLApplicationSupport",
+        "identifier" : "DSLApplicationSupportTests",
+        "name" : "DSLApplicationSupportTests"
       }
     },
     {
       "target" : {
-        "containerPath" : "container:Packages\/KYASleepWakeTimer",
-        "identifier" : "KYASleepWakeTimerTests",
-        "name" : "KYASleepWakeTimerTests"
+        "containerPath" : "container:Packages\/DSLSleepWakeTimer",
+        "identifier" : "DSLSleepWakeTimerTests",
+        "name" : "DSLSleepWakeTimerTests"
       }
     }
   ],

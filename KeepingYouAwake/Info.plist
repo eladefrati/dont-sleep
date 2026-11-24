@@ -19,8 +19,8 @@
 			</array>
 		</dict>
 	</array>
-	<key>KYAUpstreamVersion</key>
-	<string>$(KYA_UPSTREAM_VERSION) ($(KYA_UPSTREAM_COMMIT))</string>
+	<key>DSLUpstreamVersion</key>
+	<string>$(DSL_UPSTREAM_VERSION) ($(DSL_UPSTREAM_COMMIT))</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSRequiresAquaSystemAppearance</key>

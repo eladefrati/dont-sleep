@@ -14,28 +14,28 @@
       location = "group:"
       name = "Packages">
       <FileRef
-         location = "group:Packages/KYAActivationDurations">
+         location = "group:Packages/DSLActivationDurations">
       </FileRef>
       <FileRef
-         location = "group:Packages/KYAApplicationEvents">
+         location = "group:Packages/DSLApplicationEvents">
       </FileRef>
       <FileRef
-         location = "group:Packages/KYAApplicationSupport">
+         location = "group:Packages/DSLApplicationSupport">
       </FileRef>
       <FileRef
-         location = "group:Packages/KYADeviceInfo">
+         location = "group:Packages/DSLDeviceInfo">
       </FileRef>
       <FileRef
-         location = "group:Packages/KYASleepWakeTimer">
+         location = "group:Packages/DSLSleepWakeTimer">
       </FileRef>
       <FileRef
-         location = "group:Packages/KYAStatusItemUI">
+         location = "group:Packages/DSLStatusItemUI">
       </FileRef>
       <FileRef
-         location = "group:Packages/KYAUserNotifications">
+         location = "group:Packages/DSLUserNotifications">
       </FileRef>
       <FileRef
-         location = "group:Packages/KYACommon">
+         location = "group:Packages/DSLCommon">
       </FileRef>
    </Group>
 </Workspace>

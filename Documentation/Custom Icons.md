@@ -17,4 +17,4 @@ Please see the example PNG image files in the "Custom Icons" folder.
 
 ---
 
-> Older versions (< 1.5.0) without App Sandbox support require the icons to be located in `~/Library/Application Support/KeepingYouAwake/`.
+> Older versions (< 1.5.0) of KeepingYouAwake, the app Don't Sleep! is based on, had no App Sandbox support and required the icons to be located in `~/Library/Application Support/KeepingYouAwake/`.

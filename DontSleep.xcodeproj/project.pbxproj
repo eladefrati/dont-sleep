@@ -467,7 +467,7 @@
 				CLASSPREFIX = DSL;
 				DefaultBuildSystemTypeForWorkspace = Latest;
 				LastUpgradeCheck = 2700;
-				ORGANIZATIONNAME = "Marcel Dierkes";
+				ORGANIZATIONNAME = "Elad Efrati";
 				TargetAttributes = {
 					DA637B3819F14693004C8838 = {
 						CreatedOnToolsVersion = 6.0.1;

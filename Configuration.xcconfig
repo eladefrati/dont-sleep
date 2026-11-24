@@ -13,7 +13,7 @@ PRODUCT_BUNDLE_IDENTIFIER = com.eladefrati.dont-sleep
 MARKETING_VERSION = 2026.11.22.1
 CURRENT_PROJECT_VERSION = 2026.11.22.1
 
-// The KeepingYouAwake version and commit this fork is based on. Update both when merging upstream.
+// The KeepingYouAwake version and commit this fork is based on. Kept as a record of where the fork started; the fork takes no upstream changes.
 DSL_UPSTREAM_VERSION = 1.6.9
 DSL_UPSTREAM_COMMIT = 2be93dd
 

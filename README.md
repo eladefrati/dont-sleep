@@ -6,7 +6,7 @@ What it adds:
 
 - Clicking the menu bar icon opens a panel: type a duration or a time of day, choose whether the display may sleep, then Activate. Option-click turns it on or off directly; Control-click opens the settings.
 - Whether the display may sleep is chosen per activation, and can be changed while one runs. The setting is the default.
-- No auto-updates. Upstream changes are merged in by hand.
+- No auto-updates. It is maintained on its own and takes no changes from upstream.
 
 It does not keep a MacBook with a closed lid awake.
 

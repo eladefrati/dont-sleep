@@ -1,6 +1,6 @@
 //
 //  DSLSleepWakeTimer.m
-//  KeepingYouAwake
+//  DontSleep
 //
 //  Created by Marcel Dierkes on 07.11.14.
 //  Copyright (c) 2014 Marcel Dierkes. All rights reserved.

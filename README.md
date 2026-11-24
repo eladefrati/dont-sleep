@@ -22,7 +22,7 @@ PROVISIONING_PROFILE_SPECIFIER =
 ```
 
 ```
-xcodebuild build -workspace KeepingYouAwake.xcworkspace -scheme KeepingYouAwake \
+xcodebuild build -workspace DontSleep.xcworkspace -scheme DontSleep \
   -configuration Release -derivedDataPath build -xcconfig Local.xcconfig
 ```
 

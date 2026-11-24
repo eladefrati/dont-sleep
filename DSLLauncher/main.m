@@ -1,6 +1,6 @@
 //
 //  main.m
-//  KeepingYouAwake Launcher
+//  DontSleep Launcher
 //
 //  Created by Marcel Dierkes on 25.12.17.
 //  Copyright © 2017 Marcel Dierkes. All rights reserved.

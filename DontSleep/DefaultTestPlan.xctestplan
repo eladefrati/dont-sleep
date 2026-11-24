@@ -1,0 +1,51 @@
+{
+  "configurations" : [
+    {
+      "id" : "84672315-AFF7-4555-9A40-85A2514E11C8",
+      "name" : "Default Configuration",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:DontSleep.xcodeproj",
+      "identifier" : "DA637B3819F14693004C8838",
+      "name" : "DontSleep"
+    },
+    "testExecutionOrdering" : "random"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/DSLActivationDurations",
+        "identifier" : "DSLActivationDurationsTests",
+        "name" : "DSLActivationDurationsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/DSLApplicationEvents",
+        "identifier" : "DSLApplicationEventsTests",
+        "name" : "DSLApplicationEventsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/DSLApplicationSupport",
+        "identifier" : "DSLApplicationSupportTests",
+        "name" : "DSLApplicationSupportTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/DSLSleepWakeTimer",
+        "identifier" : "DSLSleepWakeTimerTests",
+        "name" : "DSLSleepWakeTimerTests"
+      }
+    }
+  ],
+  "version" : 1
+}

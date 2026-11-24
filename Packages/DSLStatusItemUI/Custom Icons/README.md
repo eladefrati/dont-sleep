@@ -1,6 +1,6 @@
 # Using Custom Icons
 
-KeepingYouAwake 1.2.2beta2 and newer allows the use of custom icons.
+Don't Sleep! allows the use of custom icons.
 
 ## Usage
 

@@ -1,4 +1,4 @@
-NAME = KeepingYouAwake
+NAME = DontSleep
 VERSION = 1.6.6
 
 SCHEME = $(NAME)

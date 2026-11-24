@@ -1,3 +1,3 @@
 # DSLStatusItemUI
 
-The status item UI for KeepingYouAwake.
+The status item UI for the Don't Sleep! app.

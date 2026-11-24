@@ -47,7 +47,6 @@ DSL_EXPORT NSString * const DSLUserDefaultsKeyLowPowerModeMonitoringEnabled;
 /// Returns YES if the sleep wake timer should deactivate when Low Power Mode is enabled.
 @property (nonatomic, getter=dsl_isLowPowerModeMonitoringEnabled) BOOL dsl_lowPowerModeMonitoringEnabled;
 
-/// Returns YES if the app should quit when the sleep wake timer expires.
 /// Returns YES if the app should activate when external display is connected.
 @property (nonatomic, getter=dsl_isActivateOnExternalDisplayConnectedEnabled) BOOL dsl_activateOnExternalDisplayConnectedEnabled;
 

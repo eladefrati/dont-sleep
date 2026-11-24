@@ -1,3 +1,3 @@
 # DSLApplicationEvents
 
-Contains an Event Handling system that can be enabled using `DSLEventManager`. Custom events can be registered with `DSLEventHandler`.  
+Contains an Event Handling system: `-[DSLEventHandler registerAsDefaultEventHandler]` enables it, and custom events are registered with `-registerActionNamed:block:` on `DSLEventHandler.defaultHandler`.  

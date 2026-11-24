@@ -2,7 +2,7 @@
 
 ## URL Scheme
 
-Don't Sleep! supports the `dontsleep:///` URL scheme to activate and deactive the app externally.
+Don't Sleep! supports the `dontsleep:///` URL scheme to activate and deactivate the app externally.
 
 ### activate
 

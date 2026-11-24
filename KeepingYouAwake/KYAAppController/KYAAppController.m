@@ -134,15 +134,14 @@
 
     AutoWeak weakSelf = self;
     Auto timerCompletion = ^(BOOL cancelled) {
-        // Post deactivation notification
-        Auto notification = [[KYAActivationUserNotification alloc] initWithFireDate:nil activating:NO];
-        [KYAUserNotificationCenter.sharedCenter postNotification:notification];
-
         Auto strongSelf = weakSelf;
         if(strongSelf.sleepsWhenTimeIsUp && strongSelf.sleepWakeTimer.ranOut)
         {
             [strongSelf sleepWhenTimeIsUp];
+            return;
         }
+
+        [strongSelf postDeactivationNotificationBeforeSleep:NO];
     };
     [self.sleepWakeTimer scheduleWithTimeInterval:timeInterval
                                 allowDisplaySleep:allowDisplaySleep
@@ -164,6 +163,18 @@
     }
 }
 
+/// Posts the deactivation notification; when the countdown to sleep follows, its text says
+/// the Mac will sleep rather than that it may sleep when unused.
+- (void)postDeactivationNotificationBeforeSleep:(BOOL)beforeSleep
+{
+    Auto notification = [[KYAActivationUserNotification alloc] initWithFireDate:nil activating:NO];
+    if(beforeSleep)
+    {
+        [notification setLocalizedBodyTextWithKey:KYA_L10N_ALLOWING_SLEEP_BEFORE_COUNTDOWN_BODY_TEXT arguments:nil];
+    }
+    [KYAUserNotificationCenter.sharedCenter postNotification:notification];
+}
+
 /// Counts down to sleep after time is up. Without visible notifications there is no Cancel to
 /// offer, so the Mac is not put to sleep.
 - (void)sleepWhenTimeIsUp
@@ -172,7 +183,9 @@
     [KYAUserNotificationCenter.sharedCenter getAlertsVisibleWithCompletion:^(BOOL visible) {
         Auto strongSelf = weakSelf;
         // An activation started meanwhile keeps the Mac awake.
-        if(visible && ![strongSelf.sleepWakeTimer isScheduled])
+        BOOL sleeps = visible && ![strongSelf.sleepWakeTimer isScheduled];
+        [strongSelf postDeactivationNotificationBeforeSleep:sleeps];
+        if(sleeps)
         {
             [strongSelf.sleepCountdown start];
         }

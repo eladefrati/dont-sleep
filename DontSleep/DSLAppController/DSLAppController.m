@@ -141,7 +141,7 @@
             return;
         }
 
-        [strongSelf postDeactivationNotificationBeforeSleep:NO];
+        [strongSelf postDeactivationNotification];
     };
     [self.sleepWakeTimer scheduleWithTimeInterval:timeInterval
                                 allowDisplaySleep:allowDisplaySleep
@@ -163,15 +163,9 @@
     }
 }
 
-/// Posts the deactivation notification; when the countdown to sleep follows, its text says
-/// the Mac will sleep rather than that it may sleep when unused.
-- (void)postDeactivationNotificationBeforeSleep:(BOOL)beforeSleep
+- (void)postDeactivationNotification
 {
     Auto notification = [[DSLActivationUserNotification alloc] initWithFireDate:nil activating:NO];
-    if(beforeSleep)
-    {
-        [notification setLocalizedBodyTextWithKey:DSL_L10N_ALLOWING_SLEEP_BEFORE_COUNTDOWN_BODY_TEXT arguments:nil];
-    }
     [DSLUserNotificationCenter.sharedCenter postNotification:notification];
 }
 
@@ -184,10 +178,16 @@
         Auto strongSelf = weakSelf;
         // An activation started meanwhile keeps the Mac awake.
         BOOL sleeps = visible && ![strongSelf.sleepWakeTimer isScheduled];
-        [strongSelf postDeactivationNotificationBeforeSleep:sleeps];
         if(sleeps)
         {
+            // The countdown's notification says the Mac is going to sleep, so no deactivation
+            // notification is posted; the activation one is removed instead.
+            [DSLUserNotificationCenter.sharedCenter removeNotificationWithIdentifier:DSLActivationUserNotificationIdentifier];
             [strongSelf.sleepCountdown start];
+        }
+        else
+        {
+            [strongSelf postDeactivationNotification];
         }
     }];
 }

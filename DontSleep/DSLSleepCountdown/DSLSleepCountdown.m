@@ -11,12 +11,17 @@
 #import "DSLLocalizedStrings.h"
 
 static const NSTimeInterval DSLSleepCountdownDuration = 30.0;
+// The activation notification is removed just before. While the app is frontmost, macOS files
+// a notification posted in the same moment as such a removal with no banner, so the
+// countdown's notification waits until the removal has settled.
+static const NSTimeInterval DSLSleepCountdownNotificationDelay = 1.0;
 static NSString * const DSLSleepCountdownNotificationIdentifier = @"DSLSleepCountdownIdentifier";
 static NSString * const DSLSleepCountdownCategoryIdentifier = @"DSLSleepCountdownCategory";
 static NSString * const DSLSleepCountdownCancelActionIdentifier = @"DSLSleepCountdownCancel";
 
 @interface DSLSleepCountdown ()
 @property (nonatomic, nullable) NSTimer *timer;
+@property (nonatomic, nullable) NSTimer *notificationTimer;
 @property (nonatomic) os_log_t log;
 @end
 
@@ -59,6 +64,7 @@ static NSString * const DSLSleepCountdownCancelActionIdentifier = @"DSLSleepCoun
     [NSWorkspace.sharedWorkspace.notificationCenter removeObserver:self];
     [NSNotificationCenter.defaultCenter removeObserver:self];
     [_timer invalidate];
+    [_notificationTimer invalidate];
 }
 
 - (BOOL)isRunning
@@ -77,17 +83,25 @@ static NSString * const DSLSleepCountdownCancelActionIdentifier = @"DSLSleepCoun
 
     os_log(self.log, "Sleeping in %{public}@ seconds unless cancelled.", @(DSLSleepCountdownDuration));
 
+    AutoWeak weakSelf = self;
+    self.timer = [NSTimer scheduledTimerWithTimeInterval:DSLSleepCountdownDuration repeats:NO block:^(NSTimer *timer) {
+        [weakSelf sleepNow];
+    }];
+    self.notificationTimer = [NSTimer scheduledTimerWithTimeInterval:DSLSleepCountdownNotificationDelay repeats:NO block:^(NSTimer *timer) {
+        [weakSelf postNotification];
+    }];
+}
+
+- (void)postNotification
+{
+    self.notificationTimer = nil;
+
     Auto notification = [DSLUserNotification new];
     notification.identifier = DSLSleepCountdownNotificationIdentifier;
     notification.categoryIdentifier = DSLSleepCountdownCategoryIdentifier;
     [notification setLocalizedTitleWithKey:DSL_L10N_SLEEP_COUNTDOWN_TITLE arguments:nil];
     [notification setLocalizedBodyTextWithKey:DSL_L10N_SLEEP_COUNTDOWN_BODY_TEXT arguments:nil];
     [DSLUserNotificationCenter.sharedCenter postNotification:notification];
-
-    AutoWeak weakSelf = self;
-    self.timer = [NSTimer scheduledTimerWithTimeInterval:DSLSleepCountdownDuration repeats:NO block:^(NSTimer *timer) {
-        [weakSelf sleepNow];
-    }];
 }
 
 - (void)cancel
@@ -105,6 +119,8 @@ static NSString * const DSLSleepCountdownCancelActionIdentifier = @"DSLSleepCoun
 {
     [self.timer invalidate];
     self.timer = nil;
+    [self.notificationTimer invalidate];
+    self.notificationTimer = nil;
     [DSLUserNotificationCenter.sharedCenter removeNotificationWithIdentifier:DSLSleepCountdownNotificationIdentifier];
 }
 

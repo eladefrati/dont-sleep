@@ -62,7 +62,6 @@
 #define DSL_L10N_ALLOW_NOTIFICATIONS_ELLIPSIS NSLocalizedString(@"Allow Notifications…", @"Allow Notifications…")
 #define DSL_L10N_PANEL_SLEEPING_IN_SECONDS(n) [NSString stringWithFormat:NSLocalizedString(@"Going to sleep in %ld seconds", @"Going to sleep in %ld seconds"), (long)n]
 #define DSL_L10N_PANEL_SLEEPING_IN_ONE_SECOND NSLocalizedString(@"Going to sleep in 1 second", @"Going to sleep in 1 second")
-#define DSL_L10N_ALLOWING_SLEEP_BEFORE_COUNTDOWN_BODY_TEXT NSLocalizedString(@"Your Mac will sleep in 30 seconds.", @"Your Mac will sleep in 30 seconds.")
 #define DSL_L10N_SLEEP_COUNTDOWN_TITLE NSLocalizedString(@"Putting the Mac to sleep in 30 seconds", @"Putting the Mac to sleep in 30 seconds")
 #define DSL_L10N_SLEEP_COUNTDOWN_BODY_TEXT NSLocalizedString(@"Time is up. Choose Cancel to leave it awake.", @"Time is up. Choose Cancel to leave it awake.")
 #define DSL_L10N_ACTIVATE_ON_EXTERNAL_DISPLAY NSLocalizedString(@"Activate when an external display is connected", @"Activate when an external display is connected")

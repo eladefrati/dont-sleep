@@ -1,6 +1,6 @@
 # Don't Sleep!
 
-A menu bar app for macOS 12 and later that keeps your Mac awake, for a set time or until you turn it off, and can put it to sleep when the time is up. It started as a fork of [KeepingYouAwake](https://github.com/newmarcel/KeepingYouAwake) by Marcel Dierkes and keeps that app's core, a wrapper around Apple's `caffeinate` tool. The panel and the icons are its own. In the panel you choose, for each run, whether the display may sleep and whether the Mac goes to sleep when time is up, and you can change either while the run goes. Don't Sleep! takes no changes from upstream.
+A menu bar app for macOS 12 and later that keeps your Mac awake, for a set time or indefinitely, and can put it to sleep when the time is up. It started as a fork of [KeepingYouAwake](https://github.com/newmarcel/KeepingYouAwake) by Marcel Dierkes and keeps that app's core, a wrapper around Apple's `caffeinate` tool. The panel and the icons are its own. In the panel you choose, for each run, whether the display may sleep and whether the Mac goes to sleep when time is up, and you can change either while the run goes. Don't Sleep! takes no changes from upstream.
 
 <img src="Documentation/Screenshots/panel.png" width="286" alt="The panel, with the duration field, the two switches and the Activate button">
 

@@ -19,10 +19,13 @@
 #define DSL_MINUTES(m) (m * 60.0f)
 #define DSL_HOURS(h) (h * 3600.0f)
 
+static const NSTimeInterval DSLActivationNotificationDelay = 1.0;
+
 @interface DSLAppController () <DSLStatusItemControllerDataSource, DSLStatusItemControllerDelegate, DSLActivationPanelViewControllerDelegate, DSLSleepWakeTimerDelegate>
 @property (nonatomic, readwrite) DSLSleepWakeTimer *sleepWakeTimer;
 @property (nonatomic, readwrite) DSLStatusItemController *statusItemController;
 @property (nonatomic) DSLSleepCountdown *sleepCountdown;
+@property (nonatomic, nullable) NSTimer *activationNotificationTimer;
 
 /// Whether the running activation puts the Mac to sleep when its time is up.
 @property (nonatomic) BOOL sleepsWhenTimeIsUp;
@@ -150,7 +153,7 @@
     // Post activation notification
     Auto fireDate = self.sleepWakeTimer.fireDate;
     Auto notification = [[DSLActivationUserNotification alloc] initWithFireDate:fireDate activating:YES];
-    [DSLUserNotificationCenter.sharedCenter postNotification:notification];
+    [self postActivationNotification:notification];
 }
 
 - (void)terminateTimer
@@ -166,7 +169,28 @@
 - (void)postDeactivationNotification
 {
     Auto notification = [[DSLActivationUserNotification alloc] initWithFireDate:nil activating:NO];
-    [DSLUserNotificationCenter.sharedCenter postNotification:notification];
+    [self postActivationNotification:notification];
+}
+
+/// Posts an activation or deactivation notification in place of the one delivered before. That
+/// one is removed first and the new one posted a moment later: while the app is frontmost, macOS
+/// files a notification posted in the same moment as such a removal with no banner.
+- (void)postActivationNotification:(DSLActivationUserNotification *)notification
+{
+    [self removeActivationNotification];
+    AutoWeak weakSelf = self;
+    self.activationNotificationTimer = [NSTimer scheduledTimerWithTimeInterval:DSLActivationNotificationDelay repeats:NO block:^(NSTimer *timer) {
+        weakSelf.activationNotificationTimer = nil;
+        [DSLUserNotificationCenter.sharedCenter postNotification:notification];
+    }];
+}
+
+/// Removes the delivered activation or deactivation notification and any still waiting to be posted.
+- (void)removeActivationNotification
+{
+    [self.activationNotificationTimer invalidate];
+    self.activationNotificationTimer = nil;
+    [DSLUserNotificationCenter.sharedCenter removeNotificationWithIdentifier:DSLActivationUserNotificationIdentifier];
 }
 
 /// Counts down to sleep after time is up. Without visible notifications there is no Cancel to
@@ -182,7 +206,7 @@
         {
             // The countdown's notification says the Mac is going to sleep, so no deactivation
             // notification is posted; the activation one is removed instead.
-            [DSLUserNotificationCenter.sharedCenter removeNotificationWithIdentifier:DSLActivationUserNotificationIdentifier];
+            [strongSelf removeActivationNotification];
             [strongSelf.sleepCountdown start];
         }
         else

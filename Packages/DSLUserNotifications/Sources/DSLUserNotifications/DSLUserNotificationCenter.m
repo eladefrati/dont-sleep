@@ -161,13 +161,9 @@
        willPresentNotification:(UNNotification *)notification
          withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler
 {
-    // Without a delegate the system shows nothing while the app is active; that stays so for
-    // every notification but those with an action, which must be seen in time to be used.
-    Auto categoryIdentifier = notification.request.content.categoryIdentifier;
-    BOOL registered = self.categories[categoryIdentifier] != nil;
-    completionHandler(registered
-                      ? UNNotificationPresentationOptionBanner | UNNotificationPresentationOptionList
-                      : UNNotificationPresentationOptionNone);
+    // Without a delegate the system shows nothing while the app is active, which it is whenever
+    // its panel or settings were used last.
+    completionHandler(UNNotificationPresentationOptionBanner | UNNotificationPresentationOptionList);
 }
 
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center

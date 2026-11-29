@@ -414,11 +414,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = DA637B5619F14694004C8838 /* Build configuration list for PBXNativeTarget "DontSleep" */;
 			buildPhases = (
+				2900FB6EA26B4BEC8A0B3352 /* Read Commit */,
 				DA637B3519F14693004C8838 /* Sources */,
 				DA637B3619F14693004C8838 /* Frameworks */,
 				DA637B3719F14693004C8838 /* Resources */,
 				DA8CB49F1A5767CC00BC6F73 /* Embed Frameworks */,
 				DA658E8321CE93120049F4C1 /* Embed Launcher */,
+				4FB16661459D32A8EF5D99DB /* Write Commit to Info.plist */,
 			);
 			buildRules = (
 			);
@@ -541,6 +543,50 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		2900FB6EA26B4BEC8A0B3352 /* Read Commit */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Read Commit";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/DSLCommit.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Runs before anything is built, so the build output never counts as a change.\nif commit=$(git -C \"$SRCROOT\" rev-parse --short HEAD 2>/dev/null); then\n    if [ -n \"$(git -C \"$SRCROOT\" --no-optional-locks status --porcelain --untracked-files=normal)\" ]; then\n        commit=\"$commit-dirty\"\n    fi\nelse\n    echo \"warning: $SRCROOT is not a git checkout, so the app shows no commit\"\n    commit=\"\"\nfi\nprintf '%s' \"$commit\" > \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+		4FB16661459D32A8EF5D99DB /* Write Commit to Info.plist */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(DERIVED_FILE_DIR)/DSLCommit.txt",
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Write Commit to Info.plist";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "commit=$(cat \"$SCRIPT_INPUT_FILE_0\")\nplist=\"$SCRIPT_INPUT_FILE_1\"\n/usr/libexec/PlistBuddy -c \"Delete :DSLCommit\" \"$plist\" 2>/dev/null || true\nif [ -n \"$commit\" ]; then\n    /usr/libexec/PlistBuddy -c \"Add :DSLCommit string $commit\" \"$plist\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		DA637B3519F14693004C8838 /* Sources */ = {
@@ -789,6 +835,7 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = DontSleep/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -812,6 +859,7 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = DontSleep/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

@@ -25,6 +25,7 @@ let package = Package(
             dependencies: ["DSLApplicationSupport"],
             resources: [
                 .copy("Resources/TestBundle.bundle"),
+                .copy("Resources/TestBundleWithoutCommit.bundle"),
             ]
         ),
     ]

@@ -6,5 +6,7 @@
 	<string>1.2.3</string>
 	<key>CFBundleVersion</key>
 	<string>1020301</string>
+	<key>DSLCommit</key>
+	<string>abc1234</string>
 </dict>
 </plist>

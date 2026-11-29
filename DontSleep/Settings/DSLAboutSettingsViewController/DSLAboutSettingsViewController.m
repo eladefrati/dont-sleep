@@ -30,7 +30,7 @@
 {
     return [NSString localizedStringWithFormat:@"%@ %@",
             DSL_L10N_VERSION,
-            NSBundle.mainBundle.dsl_shortVersionString];
+            NSBundle.mainBundle.dsl_versionWithCommit];
 }
 
 - (NSString *)upstreamText
